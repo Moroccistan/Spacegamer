@@ -147,7 +147,7 @@ export const en: TranslationDict = {
     statusDone: 'Done',
     statusActive: 'Active...',
     statusPending: 'Waiting',
-    continueToOffer: 'Continue to Page',
+    continueToOffer: 'Verify & Receive',
     newTabHint: 'The page will open in a new tab.',
     waitHint: 'The continue button will appear once progress reaches 100%.',
   },
