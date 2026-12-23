@@ -18,6 +18,7 @@ import {
 import robuxLogo from '../../../assets/images/Robux_Logo.webp';
 import robuxCoin from '../../../assets/images/Robux_coins_Black.svg.png';
 import { LanguageSelector } from '../../../components/LanguageSelector';
+import { trackEvent } from '../../../config/analytics';
 import { interpolate, useI18n } from '../../../i18n';
 import type { GamePageProps, PlatformId, RobloxSelection } from '../../../types/game';
 import {
@@ -100,10 +101,18 @@ export function RobloxPage({ game }: GamePageProps) {
     const cleaned = username.trim();
     if (!cleaned) {
       setErrorKey('empty');
+      trackEvent('form_validation_error', {
+        game_slug: game.slug,
+        error_type: 'empty',
+      });
       return;
     }
     if (cleaned.length < 3) {
       setErrorKey('short');
+      trackEvent('form_validation_error', {
+        game_slug: game.slug,
+        error_type: 'short',
+      });
       return;
     }
 
@@ -124,6 +133,13 @@ export function RobloxPage({ game }: GamePageProps) {
     } catch {
       // Ignore storage quota errors gracefully
     }
+
+    trackEvent('form_submit', {
+      game_slug: game.slug,
+      platform: selectedPlatform.id,
+      bundle_id: selectedPackage.id,
+      bundle_amount: selectedPackage.amount,
+    });
 
     setErrorKey(null);
     navigate(game.nextRoute);
@@ -264,7 +280,13 @@ export function RobloxPage({ game }: GamePageProps) {
                       type="button"
                       role="radio"
                       aria-checked={isSelected}
-                      onClick={() => setPlatformId(platform.id)}
+                      onClick={() => {
+                        setPlatformId(platform.id);
+                        trackEvent('select_platform', {
+                          game_slug: game.slug,
+                          platform: platform.id,
+                        });
+                      }}
                       className={`relative flex flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3.5 min-h-[88px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
                         isSelected
                           ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_0_0_3px_rgba(255,122,0,0.08),0_4px_14px_rgba(255,122,0,0.12)]'
@@ -317,7 +339,14 @@ export function RobloxPage({ game }: GamePageProps) {
                       type="button"
                       role="radio"
                       aria-checked={isSelected}
-                      onClick={() => setPackageId(pkg.id)}
+                      onClick={() => {
+                        setPackageId(pkg.id);
+                        trackEvent('select_bundle', {
+                          game_slug: game.slug,
+                          bundle_id: pkg.id,
+                          bundle_amount: pkg.amount,
+                        });
+                      }}
                       className={`group w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 min-h-[60px] text-start transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
                         isSelected
                           ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_0_0_4px_rgba(255,122,0,0.08),0_6px_16px_rgba(255,122,0,0.12)]'
@@ -409,7 +438,14 @@ export function RobloxPage({ game }: GamePageProps) {
           <div className="border-t border-[#F3F4F6]">
             <button
               type="button"
-              onClick={() => setIsFaqOpen((prev) => !prev)}
+              onClick={() => {
+                const nextOpen = !isFaqOpen;
+                setIsFaqOpen(nextOpen);
+                trackEvent('faq_toggle', {
+                  game_slug: game.slug,
+                  section_open: nextOpen,
+                });
+              }}
               aria-expanded={isFaqOpen}
               className="w-full flex items-center justify-between gap-3 px-6 py-4 min-h-[56px] bg-[#FEF2F2]/75 hover:bg-[#FEF2F2] transition-colors cursor-pointer"
             >
@@ -433,7 +469,15 @@ export function RobloxPage({ game }: GamePageProps) {
                     <div key={faqId} className="py-3 first:pt-1 last:pb-1">
                       <button
                         type="button"
-                        onClick={() => setOpenFaqId(expanded ? null : faqId)}
+                        onClick={() => {
+                          const willExpand = !expanded;
+                          setOpenFaqId(willExpand ? faqId : null);
+                          trackEvent('faq_item_toggle', {
+                            game_slug: game.slug,
+                            faq_id: faqId,
+                            expanded: willExpand,
+                          });
+                        }}
                         aria-expanded={expanded}
                         className="w-full flex items-center justify-between gap-3 text-start py-1 text-sm font-semibold text-[#111827] hover:text-[#FF7A00] transition-colors cursor-pointer"
                       >

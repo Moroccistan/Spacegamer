@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Compass, Layers, ShieldCheck, Zap } from 'lucide-react';
 import { GameIcon } from '../components/GameIcon';
 import { SiteHeader } from '../components/SiteHeader';
+import { trackEvent } from '../config/analytics';
 import { useGames } from '../hooks/useGames';
 import { interpolate, useI18n } from '../i18n';
 
@@ -81,6 +82,13 @@ export function HomePage() {
                 <Link
                   key={game.id}
                   to={game.route}
+                  onClick={() =>
+                    trackEvent('select_game', {
+                      game_slug: game.slug,
+                      game_title: game.title,
+                      source: 'trending_card',
+                    })
+                  }
                   className={`group flex items-center justify-between gap-4 rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#FF7A00] p-4 shadow-[0_8px_24px_rgba(17,24,39,0.05)] hover:shadow-[0_12px_28px_rgba(255,122,0,0.14)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
                     isSingleGame
                       ? 'w-full'
@@ -148,6 +156,13 @@ export function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <Link
                   to={featuredGame.route}
+                  onClick={() =>
+                    trackEvent('select_game', {
+                      game_slug: featuredGame.slug,
+                      game_title: featuredGame.title,
+                      source: 'hero_cta',
+                    })
+                  }
                   className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#FF8A1A] to-[#FF6A00] hover:from-[#FF7F0A] hover:to-[#F26000] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] px-6 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_22px_rgba(255,115,0,0.28)] transition-all duration-200 whitespace-nowrap"
                 >
                   <span>
@@ -157,6 +172,9 @@ export function HomePage() {
                 </Link>
                 <a
                   href="#how-it-works"
+                  onClick={() =>
+                    trackEvent('nav_click', { destination: 'how_it_works', source: 'hero_secondary' })
+                  }
                   className="inline-flex min-h-[48px] items-center justify-center rounded-xl px-4 text-sm font-semibold text-[#6B7280] hover:text-[#111827] hover:bg-[#F9FAFB] transition-colors whitespace-nowrap"
                 >
                   {t.home.exploreHow}

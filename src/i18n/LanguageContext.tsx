@@ -4,9 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
+import { trackEvent } from '../config/analytics';
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
@@ -31,6 +33,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<LanguageCode>(() =>
     detectInitialLanguage()
   );
+  const languageRef = useRef<LanguageCode>(language);
+  languageRef.current = language;
 
   const currentMeta = useMemo(() => getLanguageMeta(language), [language]);
   const t = TRANSLATIONS[language] ?? TRANSLATIONS[DEFAULT_LANGUAGE];
@@ -38,11 +42,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const isRTL = dir === 'rtl';
 
   const setLanguage = useCallback((code: LanguageCode) => {
+    const previous = languageRef.current;
     setLanguageState(code);
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
     } catch {
       // Ignore storage access errors
+    }
+    if (previous !== code) {
+      trackEvent('language_change', {
+        previous_language: previous,
+        language_code: code,
+      });
     }
   }, []);
 

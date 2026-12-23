@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -13,9 +13,18 @@ import {
 import robuxLogo from '../../../assets/images/Robux_Logo.webp';
 import robuxCoin from '../../../assets/images/Robux_coins_Black.svg.png';
 import { LanguageSelector } from '../../../components/LanguageSelector';
+import { trackEvent } from '../../../config/analytics';
 import { interpolate, useI18n } from '../../../i18n';
 import type { GamePageProps, PlatformId, RobloxSelection } from '../../../types/game';
 import { ROBLOX_PROGRESS_STEPS, ROBLOX_STORAGE_KEY } from './data';
+
+function getSafeHostname(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return '';
+  }
+}
 
 function PlatformGlyph({ id }: { id: PlatformId }) {
   switch (id) {
@@ -111,12 +120,30 @@ export function RobloxNextPage({ game }: GamePageProps) {
         : t.robloxNext.progressLabelPreparing;
 
   const isComplete = progress >= 100;
+  const trackedCompleteRef = useRef(false);
+
+  useEffect(() => {
+    if (!selection || !isComplete || trackedCompleteRef.current) return;
+    trackedCompleteRef.current = true;
+    trackEvent('preparation_complete', {
+      game_slug: game.slug,
+      platform: selection.platformId,
+      bundle_id: selection.packageId,
+      bundle_amount: selection.packageAmount,
+    });
+  }, [isComplete, selection, game.slug]);
 
   return (
     <div className="min-h-screen bg-[#F3F4F6] text-[#111827] flex flex-col">
       <header className="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-3">
         <Link
           to={game.route}
+          onClick={() =>
+            trackEvent('edit_selections_click', {
+              game_slug: game.slug,
+              step: isComplete ? 'completed' : 'preparing',
+            })
+          }
           className="inline-flex items-center gap-2 text-sm font-medium text-[#6B7280] hover:text-[#111827] transition-colors min-h-[44px] whitespace-nowrap"
         >
           <BackArrow className="h-4 w-4 shrink-0" />
@@ -366,6 +393,15 @@ export function RobloxNextPage({ game }: GamePageProps) {
                     href={game.destinationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('outbound_offer_click', {
+                        game_slug: game.slug,
+                        platform: selection.platformId,
+                        bundle_id: selection.packageId,
+                        bundle_amount: selection.packageAmount,
+                        destination_domain: getSafeHostname(game.destinationUrl),
+                      })
+                    }
                     className="group w-full min-h-[54px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#16A34A] to-[#059669] hover:from-[#15803D] hover:to-[#047857] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] text-white text-base font-bold tracking-tight transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_26px_rgba(5,150,105,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_16px_32px_rgba(5,150,105,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
                   >
                     <span>{t.robloxNext.continueToOffer}</span>
