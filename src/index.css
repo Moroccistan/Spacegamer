@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #F3F4F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9FAFB;
+  --color-accent: #FF7A00;
+  --color-accent-hover: #FF6B00;
+  --color-accent-soft: #FFF7ED;
+  --color-success: #16A34A;
+  --color-success-deep: #059669;
+  --color-success-border: #22C55E;
+  --color-success-soft: #DCFCE7;
+  --color-info-badge: #2563EB;
+  --color-danger: #E11D48;
+  --color-danger-deep: #DC2626;
+  --color-danger-soft: #FEF2F2;
+  --color-ink: #111827;
+  --color-ink-muted: #6B7280;
+  --color-line: #E5E7EB;
+  --color-line-soft: #F3F4F6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F3F4F6;
+    color: #111827;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F3F4F6;
+    color: #111827;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bidi-isolate {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Smooth hide scrollbar for horizontal trending rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "roblox",
+    "slug": "roblox",
+    "title": "Roblox",
+    "category": "Sandbox",
+    "badge": "Trending",
+    "icon": "/src/assets/images/roblox_game_icon_1797989969596.jpg",
+    "route": "/roblox",
+    "nextRoute": "/roblox/next",
+    "destinationUrl": "https://example.com/rewards/roblox",
+    "themeColor": "#ff7a00",
+    "featured": true
+  }
+]

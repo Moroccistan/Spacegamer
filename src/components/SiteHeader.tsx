@@ -1,0 +1,66 @@
+import { Link } from 'react-router-dom';
+import { interpolate, useI18n } from '../i18n';
+import { LanguageSelector } from './LanguageSelector';
+
+interface SiteHeaderProps {
+  primaryGameRoute?: string;
+  primaryGameTitle?: string;
+}
+
+export function SiteHeader({
+  primaryGameRoute = '/roblox',
+  primaryGameTitle = 'Roblox',
+}: SiteHeaderProps) {
+  const { t } = useI18n();
+
+  return (
+    <header className="w-full bg-[#FFFFFF] border-b border-[#E5E7EB]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+        {/* Zone 1: Single-line brand wordmark */}
+        <Link
+          to="/"
+          className="text-lg font-extrabold tracking-tight text-[#111827] whitespace-nowrap shrink-0 bidi-isolate"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Spacestan
+        </Link>
+
+        {/* Zone 2: Clean single-line text links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#6B7280]"
+        >
+          <a
+            href="#trending"
+            className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0"
+          >
+            {t.nav.trending}
+          </a>
+          <a
+            href="#how-it-works"
+            className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0"
+          >
+            {t.nav.howItWorks}
+          </a>
+          <Link
+            to={primaryGameRoute}
+            className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 bidi-isolate"
+          >
+            {primaryGameTitle}
+          </Link>
+        </nav>
+
+        {/* Zone 3: Language selector & primary action */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <LanguageSelector />
+          <Link
+            to={primaryGameRoute}
+            className="inline-flex items-center justify-center rounded-xl bg-[#FF7A00] hover:bg-[#FF6B00] px-4 py-2 min-h-[40px] text-xs font-bold text-white shadow-[0_6px_16px_rgba(255,122,0,0.22)] transition-colors whitespace-nowrap shrink-0"
+          >
+            {interpolate(t.common.openGame, { game: primaryGameTitle })}
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
