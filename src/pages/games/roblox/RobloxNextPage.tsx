@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  ExternalLink,
   Loader2,
   Monitor,
   Smartphone,
@@ -32,6 +31,7 @@ function PlatformGlyph({ id }: { id: PlatformId }) {
 export function RobloxNextPage({ game }: GamePageProps) {
   const { t, isRTL } = useI18n();
   const BackArrow = isRTL ? ArrowRight : ArrowLeft;
+  const ForwardArrow = isRTL ? ArrowLeft : ArrowRight;
 
   const [selection] = useState<RobloxSelection | null>(() => {
     try {
@@ -56,18 +56,42 @@ export function RobloxNextPage({ game }: GamePageProps) {
   useEffect(() => {
     if (!selection || progress >= 100) return;
 
-    const totalDuration = 4200;
+    // Realistic staged progression with brief natural pauses at each step
+    const keyframes: Array<{ time: number; value: number }> = [
+      { time: 0, value: 0 },
+      { time: 700, value: 24 },
+      { time: 1100, value: 26 },
+      { time: 1950, value: 54 },
+      { time: 2400, value: 56 },
+      { time: 3350, value: 84 },
+      { time: 3900, value: 86 },
+      { time: 4550, value: 100 },
+    ];
+    const totalDuration = keyframes[keyframes.length - 1].time;
     const startTime = performance.now();
     let frameId = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const ratio = Math.min(elapsed / totalDuration, 1);
-      const eased = 1 - Math.pow(1 - ratio, 2.2);
-      const nextValue = Math.round(eased * 100);
-      setProgress(nextValue);
+      const elapsed = Math.min(now - startTime, totalDuration);
+      let currentVal = 0;
 
-      if (ratio < 1) {
+      for (let i = 0; i < keyframes.length - 1; i++) {
+        const start = keyframes[i];
+        const end = keyframes[i + 1];
+        if (elapsed >= start.time && elapsed <= end.time) {
+          const segRatio =
+            end.time === start.time
+              ? 1
+              : (elapsed - start.time) / (end.time - start.time);
+          const eased = 1 - Math.pow(1 - segRatio, 2);
+          currentVal = start.value + (end.value - start.value) * eased;
+          break;
+        }
+      }
+
+      setProgress(elapsed >= totalDuration ? 100 : Math.round(currentVal));
+
+      if (elapsed < totalDuration) {
         frameId = requestAnimationFrame(tick);
       }
     };
@@ -75,6 +99,16 @@ export function RobloxNextPage({ game }: GamePageProps) {
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
   }, [selection]);
+
+  const activeStep = ROBLOX_PROGRESS_STEPS.find(
+    (step) => progress < step.threshold
+  );
+  const progressStatusLabel =
+    progress >= 100
+      ? t.robloxNext.progressLabelReady
+      : activeStep
+        ? `${t.robloxNext.steps[activeStep.id].title}...`
+        : t.robloxNext.progressLabelPreparing;
 
   const isComplete = progress >= 100;
 
@@ -196,15 +230,26 @@ export function RobloxNextPage({ game }: GamePageProps) {
             <div className="p-6 space-y-6">
               {/* Progress Bar */}
               <div>
-                <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                  <span className={isComplete ? 'text-[#059669]' : 'text-[#6B7280]'}>
-                    {isComplete
-                      ? t.robloxNext.progressLabelReady
-                      : t.robloxNext.progressLabelPreparing}
+                <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-2.5">
+                  <span
+                    className={`flex items-center gap-1.5 transition-colors ${
+                      isComplete ? 'text-[#059669]' : 'text-[#111827]'
+                    }`}
+                  >
+                    {!isComplete && (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF7A00] shrink-0" />
+                    )}
+                    {isComplete && (
+                      <Check
+                        className="h-3.5 w-3.5 text-[#16A34A] shrink-0"
+                        strokeWidth={2.75}
+                      />
+                    )}
+                    <span>{progressStatusLabel}</span>
                   </span>
                   <span
-                    className={`text-sm font-extrabold tabular-nums bidi-isolate ${
-                      isComplete ? 'text-[#16A34A]' : 'text-[#E11D48]'
+                    className={`text-sm font-extrabold tabular-nums bidi-isolate transition-colors ${
+                      isComplete ? 'text-[#059669]' : 'text-[#FF7A00]'
                     }`}
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
@@ -219,16 +264,24 @@ export function RobloxNextPage({ game }: GamePageProps) {
                   aria-valuemax={100}
                   aria-label={t.robloxNext.progressAria}
                   dir="ltr"
-                  className="h-3 w-full rounded-full bg-[#F3F4F6] overflow-hidden"
+                  className="relative h-3.5 w-full rounded-full bg-[#ECEFF3] shadow-[inset_0_1px_2px_rgba(17,24,39,0.08)] overflow-hidden"
                 >
                   <div
-                    className="h-full rounded-full transition-[width] duration-150 ease-out"
+                    className="relative h-full rounded-full transition-[width,background] duration-200 ease-out overflow-hidden"
                     style={{
                       width: `${progress}%`,
-                      background:
-                        'linear-gradient(90deg, #FF7A00 0%, #EF4444 100%)',
+                      background: isComplete
+                        ? 'linear-gradient(90deg, #22C55E 0%, #059669 100%)'
+                        : 'linear-gradient(90deg, #FF8A1A 0%, #FF6B00 65%, #EF4444 100%)',
                     }}
-                  />
+                  >
+                    {!isComplete && (
+                      <span
+                        aria-hidden="true"
+                        className="progress-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -308,15 +361,15 @@ export function RobloxNextPage({ game }: GamePageProps) {
 
               {/* Final CTA */}
               {isComplete ? (
-                <div className="pt-2 space-y-3">
+                <div className="pt-2 space-y-2.5">
                   <a
                     href={game.destinationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group w-full min-h-[54px] flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-[#FF8A1A] to-[#FF6A00] hover:from-[#FF7F0A] hover:to-[#F26000] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] text-white text-base font-bold transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_28px_rgba(255,115,0,0.34)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_34px_rgba(255,107,0,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
+                    className="group w-full min-h-[54px] flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#16A34A] to-[#059669] hover:from-[#15803D] hover:to-[#047857] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] text-white text-base font-bold tracking-tight transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_26px_rgba(5,150,105,0.3)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_16px_32px_rgba(5,150,105,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
                   >
                     <span>{t.robloxNext.continueToOffer}</span>
-                    <ExternalLink className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                    <ForwardArrow className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </a>
                   <p className="text-center text-xs text-[#6B7280]">
                     {t.robloxNext.newTabHint}

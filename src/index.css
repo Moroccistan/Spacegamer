@@ -57,3 +57,23 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes progress-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.progress-sheen {
+  animation: progress-shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-sheen {
+    animation: none;
+    display: none;
+  }
+}
