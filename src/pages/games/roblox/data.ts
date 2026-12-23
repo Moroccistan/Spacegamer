@@ -23,12 +23,14 @@ export interface RobloxPackageConfig {
 }
 
 export const ROBLOX_PACKAGES: RobloxPackageConfig[] = [
-  { id: 'rbx-400', amount: '400' },
-  { id: 'rbx-800', amount: '800', badge: 'Fast' },
-  { id: 'rbx-1700', amount: '1,700', badge: 'Popular' },
-  { id: 'rbx-4500', amount: '4,500' },
-  { id: 'rbx-10000', amount: '10,000' },
+  { id: 'rbx-10000', amount: '24,000', badge: 'Popular' },
+  { id: 'rbx-4500', amount: '11,000', badge: 'Fast' },
+  { id: 'rbx-1700', amount: '5,250' },
+  { id: 'rbx-800', amount: '3,625' },
+  { id: 'rbx-400', amount: '2,000' },
 ];
+
+export const DEFAULT_ROBLOX_PACKAGE_ID: RobloxPackageId = 'rbx-10000';
 
 export type ProgressStepId = keyof TranslationDict['robloxNext']['steps'];
 

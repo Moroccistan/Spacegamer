@@ -55,7 +55,7 @@ export function GameIcon({
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
-      className={`shrink-0 object-cover bg-[#111827] ${SIZE_CLASSES[size]} ${className}`}
+      className={`shrink-0 object-contain bg-transparent ${SIZE_CLASSES[size]} ${className}`}
     />
   );
 }

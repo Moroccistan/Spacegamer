@@ -4,7 +4,7 @@ export const ja: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — ゲーム＆リワードポータル',
     siteDescription:
-      '人気ゲームやRobloxのような独立リワードページを備えた軽量で拡張しやすいゲームポータル。',
+      '人気ゲームと専用リワードページを、高速でシンプルなポータルで楽しめます。',
   },
   common: {
     openGame: '{game} を開く',
@@ -12,7 +12,7 @@ export const ja: TranslationDict = {
     editSelections: '選択を編集',
     backToHome: 'ホームに戻る',
     selectLanguage: '言語を選択',
-    loadingGame: 'ゲーム情報を読み込み中...',
+    loadingGame: 'ゲームを読み込み中...',
     loadErrorTitle: 'ゲームを読み込めませんでした',
     required: '必須',
     stepOf: 'ステップ {current} / {total}',
@@ -27,24 +27,24 @@ export const ja: TranslationDict = {
   home: {
     trendingTitle: '人気ゲーム',
     trendingSubtitle: 'ゲームを選ぶと専用ページとリワードに進みます。',
-    emptyGames: '現在データファイルに登録されているゲームはありません。',
-    heroEyebrow: '高速で独立したゲームポータル',
+    emptyGames: '現在利用できるゲームはありません。また後でご確認ください。',
+    heroEyebrow: '高速でシンプルなゲームポータル',
     heroTitle: 'ゲームページとリワードの統合ハブ',
     heroSubtitle:
-      '各ゲームはクリーンなURLと独立したデザインを持ち、バックエンド不要のローカルJSONファイルで簡単に管理できます。',
+      '人気ゲームを見つけてプラットフォームを選び、専用のリワードページへスムーズにアクセスできます。',
     startWith: '{game} を始める',
     exploreHow: '仕組みを見る',
     heroFallbackSubtitle: 'すべてのゲームに高速で軽快な体験を',
     feature1Title: 'わかりやすい2ステップ',
     feature1Body:
-      '最初にプラットフォームとパックを選び、準備画面を経て最終リンクへ進みます。',
-    feature2Title: 'ゲームごとに独立設計',
+      '最初にプラットフォームとパックを選び、内容を確認してから次のページへ進めます。',
+    feature2Title: 'ゲームごとの専用ページ',
     feature2Body:
-      '各ルートが個別のコンポーネントに紐づいており、新しいゲームを別デザインで追加できます。',
-    feature3Title: '静的JSONカタログ',
+      '各ゲームにはスマートフォンでもPCでも快適に使える専用ページを用意しています。',
+    feature3Title: 'パスワード不要',
     feature3Body:
-      'ゲームカードと遷移先はローカルJSONから直接読み込まれ、Cloudflare Pagesに対応しています。',
-    footerTagline: '軽量マルチページ・ゲームポータル',
+      'パスワードや秘密のログイン情報を求めることはありません。希望の項目を選ぶだけで進めます。',
+    footerTagline: '人気ゲームとリワードのためのハブ',
   },
   roblox: {
     offerBadge: '現在利用可能な最新オファー',
@@ -105,9 +105,9 @@ export const ja: TranslationDict = {
           'はい。続行前はもちろん、次のページから戻っていつでも変更できます。',
       },
       'data-privacy': {
-        question: '選択した内容はどこに保存されますか？',
+        question: '選択内容は非公開に保たれますか？',
         answer:
-          'ブラウザの sessionStorage に一時保存され、タブを閉じると自動的に消去されます。',
+          'はい。現在の閲覧中のみ一時的に保持され、タブを閉じると自動的に消去されます。',
       },
     },
   },
@@ -141,19 +141,19 @@ export const ja: TranslationDict = {
       },
       ready: {
         title: '移動準備完了',
-        description: '最終リンクの準備が完了しました',
+        description: '次のステップへの準備が完了しました',
       },
     },
     statusDone: '完了',
     statusActive: '処理中...',
     statusPending: '待機中',
     continueToOffer: 'ページへ移動',
-    newTabHint: '設定されたリンクが新しいタブで開きます。',
+    newTabHint: '新しいタブでページが開きます。',
     waitHint: '100%に到達すると移動ボタンが表示されます。',
   },
   notFound: {
     title: 'ページが見つかりません',
-    description: 'お探しのリンクは利用できないか、まだ追加されていないゲームです。',
+    description: 'お探しのページは現在利用できません。',
   },
 };
 
@@ -161,7 +161,7 @@ export const nl: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Gaming- & Beloningsportaal',
     siteDescription:
-      'Een licht en schaalbaar gamingportaal met populaire games en losse beloningspagina’s zoals Roblox.',
+      'Ontdek populaire games en speciale beloningspagina’s in één snel en eenvoudig portaal.',
   },
   common: {
     openGame: '{game} openen',
@@ -169,7 +169,7 @@ export const nl: TranslationDict = {
     editSelections: 'Keuze aanpassen',
     backToHome: 'Terug naar home',
     selectLanguage: 'Taal kiezen',
-    loadingGame: 'Gamegegevens laden...',
+    loadingGame: 'Game laden...',
     loadErrorTitle: 'Game kon niet worden geladen',
     required: 'Verplicht',
     stepOf: 'Stap {current} van {total}',
@@ -184,24 +184,24 @@ export const nl: TranslationDict = {
   home: {
     trendingTitle: 'Populaire games',
     trendingSubtitle: 'Kies een game om de eigen pagina en beloningen te openen.',
-    emptyGames: 'Er staan momenteel geen games in het databestand.',
-    heroEyebrow: 'Snel & onafhankelijk gamingportaal',
+    emptyGames: 'Er zijn momenteel geen games beschikbaar. Kom snel terug.',
+    heroEyebrow: 'Snel & eenvoudig gamingportaal',
     heroTitle: 'Eén hub voor gamepagina’s & beloningen',
     heroSubtitle:
-      'Elke game heeft een eigen pagina met uniek ontwerp en schone URL’s, beheerd via één statisch JSON-bestand zonder backend.',
+      'Ontdek populaire games, kies je platform en open snel en eenvoudig speciale beloningspagina’s.',
     startWith: 'Start met {game}',
     exploreHow: 'Hoe het werkt',
     heroFallbackSubtitle: 'Een snelle en lichte ervaring voor elke game',
-    feature1Title: 'Heldere tweestapsflow',
+    feature1Title: 'Snelle tweestapsflow',
     feature1Body:
-      'Spelers kiezen platform en pakket in stap één en gaan daarna via een voorbereidingsscherm naar de eindlink.',
-    feature2Title: 'Onafhankelijke lay-outs',
+      'Kies je platform en pakket in stap één en controleer je selectie voordat je doorgaat.',
+    feature2Title: 'Eigen gamepagina’s',
     feature2Body:
-      'Elke route verwijst naar een eigen component zodat nieuwe games volledig anders vormgegeven kunnen worden.',
-    feature3Title: 'Statische JSON-catalogus',
+      'Elke uitgelichte game heeft een eigen pagina die soepel werkt op zowel mobiel als desktop.',
+    feature3Title: 'Geen wachtwoorden nodig',
     feature3Body:
-      'Gamekaarten en doellinks komen rechtstreeks uit een lokaal JSON-bestand met volledige Cloudflare Pages-ondersteuning.',
-    footerTagline: 'Licht multipage gamingportaal',
+      'We vragen nooit om wachtwoorden of privé-inloggegevens—kies gewoon je voorkeuren en ga verder.',
+    footerTagline: 'Jouw hub voor populaire games en beloningen',
   },
   roblox: {
     offerBadge: 'Beschikbare & actuele aanbieding',
@@ -262,9 +262,9 @@ export const nl: TranslationDict = {
           'Ja, je kunt vrij wisselen voordat je doorgaat of terugkeren vanaf de volgende stap.',
       },
       'data-privacy': {
-        question: 'Waar worden mijn keuzes opgeslagen?',
+        question: 'Blijven mijn keuzes privé?',
         answer:
-          'Ze worden tijdelijk in je browser bewaard via sessionStorage en gewist zodra je het tabblad sluit.',
+          'Ja. Ze worden alleen tijdelijk tijdens je bezoek bewaard en gewist zodra je het tabblad sluit.',
       },
     },
   },
@@ -298,19 +298,19 @@ export const nl: TranslationDict = {
       },
       ready: {
         title: 'Klaar om door te gaan',
-        description: 'Je uiteindelijke link staat klaar',
+        description: 'Alles staat klaar voor de volgende stap',
       },
     },
     statusDone: 'Klaar',
     statusActive: 'Bezig...',
     statusPending: 'Wachten',
     continueToOffer: 'Ga naar pagina',
-    newTabHint: 'De ingestelde link opent in een nieuw tabblad.',
+    newTabHint: 'De pagina opent in een nieuw tabblad.',
     waitHint: 'De knop verschijnt zodra de voortgang 100% bereikt.',
   },
   notFound: {
     title: 'Pagina niet gevonden',
-    description: 'De geopende link is niet beschikbaar of deze game is nog niet toegevoegd.',
+    description: 'De geopende pagina is momenteel niet beschikbaar.',
   },
 };
 
@@ -318,7 +318,7 @@ export const ms: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Portal Permainan & Ganjaran',
     siteDescription:
-      'Portal permainan ringan dan boleh diskalakan dengan permainan popular serta halaman ganjaran berasingan seperti Roblox.',
+      'Temui permainan popular dan halaman ganjaran khusus dalam satu portal yang pantas dan mudah.',
   },
   common: {
     openGame: 'Buka {game}',
@@ -326,7 +326,7 @@ export const ms: TranslationDict = {
     editSelections: 'Sunting Pilihan',
     backToHome: 'Kembali ke Utama',
     selectLanguage: 'Pilih bahasa',
-    loadingGame: 'Memuatkan data permainan...',
+    loadingGame: 'Memuatkan permainan...',
     loadErrorTitle: 'Gagal memuatkan permainan',
     required: 'Wajib',
     stepOf: 'Langkah {current} daripada {total}',
@@ -341,24 +341,24 @@ export const ms: TranslationDict = {
   home: {
     trendingTitle: 'Permainan Popular',
     trendingSubtitle: 'Pilih permainan untuk membuka halaman berasingan dan ganjarannya.',
-    emptyGames: 'Tiada permainan disenaraikan dalam fail data buat masa ini.',
-    heroEyebrow: 'Portal permainan pantas & bebas',
+    emptyGames: 'Tiada permainan tersedia buat masa ini. Sila semak semula nanti.',
+    heroEyebrow: 'Portal permainan pantas & mudah',
     heroTitle: 'Hab bersepadu untuk halaman permainan & ganjaran',
     heroSubtitle:
-      'Setiap permainan mempunyai halaman dan reka bentuk tersendiri dengan URL bersih, diurus melalui satu fail JSON statik tanpa pelayan.',
+      'Temui permainan popular, pilih platform anda dan akses halaman ganjaran khusus dengan pengalaman yang lancar.',
     startWith: 'Mula dengan {game}',
     exploreHow: 'Cara ia berfungsi',
     heroFallbackSubtitle: 'Pengalaman pantas dan ringan untuk setiap permainan',
-    feature1Title: 'Aliran dua langkah jelas',
+    feature1Title: 'Dua langkah pantas',
     feature1Body:
-      'Pemain memilih platform dan pakej pada langkah pertama, kemudian melalui halaman penyediaan sebelum pautan akhir.',
-    feature2Title: 'Reka bentuk bebas setiap permainan',
+      'Pilih platform dan pakej kegemaran pada langkah pertama, kemudian semak pilihan sebelum meneruskan.',
+    feature2Title: 'Halaman khas setiap permainan',
     feature2Body:
-      'Setiap laluan disambung ke komponen berasingan supaya permainan baharu boleh ditambah dengan reka bentuk berbeza.',
-    feature3Title: 'Katalog JSON statik',
+      'Setiap permainan mempunyai halaman tersendiri yang selesa digunakan pada telefon dan komputer.',
+    feature3Title: 'Tiada kata laluan diperlukan',
     feature3Body:
-      'Kad permainan dan pautan destinasi dimuat terus daripada fail JSON tempatan dengan sokongan Cloudflare Pages.',
-    footerTagline: 'Portal permainan pelbagai halaman yang ringan',
+      'Kami tidak pernah meminta kata laluan atau maklumat log masuk peribadi—hanya pilih dan teruskan.',
+    footerTagline: 'Hab permainan popular dan ganjaran anda',
   },
   roblox: {
     offerBadge: 'Tawaran tersedia & terkini',
@@ -419,9 +419,9 @@ export const ms: TranslationDict = {
           'Ya, anda boleh menukar pilihan sebelum meneruskan atau kembali dari halaman seterusnya.',
       },
       'data-privacy': {
-        question: 'Di manakah pilihan saya disimpan?',
+        question: 'Adakah pilihan saya kekal peribadi?',
         answer:
-          'Ia disimpan sementara dalam pelayar melalui sessionStorage dan dipadam apabila tab ditutup.',
+          'Ya. Pilihan hanya disimpan sementara semasa lawatan ini dan dipadam apabila tab ditutup.',
       },
     },
   },
@@ -455,19 +455,19 @@ export const ms: TranslationDict = {
       },
       ready: {
         title: 'Sedia untuk diteruskan',
-        description: 'Pautan akhir anda telah bersedia',
+        description: 'Semua sedia untuk langkah seterusnya',
       },
     },
     statusDone: 'Selesai',
     statusActive: 'Sedang berjalan...',
     statusPending: 'Menunggu',
     continueToOffer: 'Pergi ke Halaman',
-    newTabHint: 'Pautan destinasi akan dibuka dalam tab baharu.',
+    newTabHint: 'Halaman akan dibuka dalam tab baharu.',
     waitHint: 'Butang akan muncul sebaik sahaja kemajuan mencapai 100%.',
   },
   notFound: {
     title: 'Halaman tidak ditemui',
-    description: 'Pautan yang anda buka tidak tersedia atau permainan ini belum ditambah.',
+    description: 'Halaman yang anda buka tidak tersedia buat masa ini.',
   },
 };
 
@@ -475,7 +475,7 @@ export const tl: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Portal ng Laro at Gantimpala',
     siteDescription:
-      'Magaan at scalable na game portal na may trending games at hiwalay na reward pages tulad ng Roblox.',
+      'Tuklasin ang mga trending na laro at nakalaang reward pages sa isang mabilis at simpleng portal.',
   },
   common: {
     openGame: 'Buksan ang {game}',
@@ -483,7 +483,7 @@ export const tl: TranslationDict = {
     editSelections: 'Baguhin ang pinili',
     backToHome: 'Bumalik sa Home',
     selectLanguage: 'Pumili ng wika',
-    loadingGame: 'Nilo-load ang data ng laro...',
+    loadingGame: 'Nilo-load ang laro...',
     loadErrorTitle: 'Hindi ma-load ang laro',
     required: 'Kailangan',
     stepOf: 'Hakbang {current} sa {total}',
@@ -498,24 +498,24 @@ export const tl: TranslationDict = {
   home: {
     trendingTitle: 'Mga Trending na Laro',
     trendingSubtitle: 'Pumili ng laro upang buksan ang sarili nitong pahina at mga reward.',
-    emptyGames: 'Walang larong nakalista sa data file sa ngayon.',
-    heroEyebrow: 'Mabilis at independiyenteng gaming portal',
+    emptyGames: 'Walang larong available sa ngayon. Bumalik muli mamaya.',
+    heroEyebrow: 'Mabilis at simpleng gaming portal',
     heroTitle: 'Isang hub para sa mga pahina ng laro at reward',
     heroSubtitle:
-      'Bawat laro ay may sariling disenyo at malinis na URL, pinamamahalaan gamit ang isang lokal na JSON file nang walang backend.',
+      'Tuklasin ang mga sikat na laro, piliin ang iyong platform, at buksan ang nakalaang reward pages nang mabilis at madali.',
     startWith: 'Magsimula sa {game}',
     exploreHow: 'Paano ito gumagana',
     heroFallbackSubtitle: 'Mabilis at magaan na karanasan para sa bawat laro',
-    feature1Title: 'Malinaw na 2-step flow',
+    feature1Title: 'Dalawang simpleng hakbang',
     feature1Body:
-      'Pipili ng platform at bundle sa unang hakbang bago dumaan sa preparation screen papunta sa huling link.',
-    feature2Title: 'Hiwalay na layout bawat laro',
+      'Piliin ang iyong platform at bundle sa unang hakbang, saka suriin bago magpatuloy.',
+    feature2Title: 'Sariling pahina bawat laro',
     feature2Body:
-      'Bawat route ay nakakabit sa hiwalay na component kaya madaling magdagdag ng bagong larong iba ang disenyo.',
-    feature3Title: 'Static na JSON catalog',
+      'Bawat tampok na laro ay may sariling pahinang maayos gamitin sa mobile at desktop.',
+    feature3Title: 'Walang password na kailangan',
     feature3Body:
-      'Direktang binabasa ang mga game card at link mula sa lokal na JSON file na handa para sa Cloudflare Pages.',
-    footerTagline: 'Magaan na multi-page gaming portal',
+      'Hindi kami kailanman humihingi ng password o pribadong login info—pumili lang at magpatuloy.',
+    footerTagline: 'Ang iyong hub para sa trending na laro at reward',
   },
   roblox: {
     offerBadge: 'Available at bagong alok',
@@ -576,9 +576,9 @@ export const tl: TranslationDict = {
           'Oo, malaya kang magpalit bago magpatuloy o bumalik mula sa susunod na pahina.',
       },
       'data-privacy': {
-        question: 'Saan naka-save ang mga pinili ko?',
+        question: 'Mananatili bang pribado ang mga pinili ko?',
         answer:
-          'Pansamantala lang itong naka-save sa browser gamit ang sessionStorage at nabubura kapag isinara ang tab.',
+          'Oo. Pansamantala lang itong nakatago habang bumibisita ka at nabubura kapag isinara ang tab.',
       },
     },
   },
@@ -612,27 +612,26 @@ export const tl: TranslationDict = {
       },
       ready: {
         title: 'Handa nang magpatuloy',
-        description: 'Handa na ang iyong huling link',
+        description: 'Handa na ang lahat para sa susunod na hakbang',
       },
     },
     statusDone: 'Tapos',
     statusActive: 'Ginagawa...',
     statusPending: 'Naghihintay',
     continueToOffer: 'Pumunta sa Pahina',
-    newTabHint: 'Magbubukas ang naka-set na link sa bagong tab.',
+    newTabHint: 'Magbubukas ang pahina sa bagong tab.',
     waitHint: 'Lalabas ang button kapag umabot sa 100%.',
   },
   notFound: {
     title: 'Hindi mahanap ang pahina',
-    description: 'Hindi available ang link na binuksan mo o hindi pa naidaragdag ang larong ito.',
+    description: 'Hindi available sa ngayon ang pahinang binuksan mo.',
   },
 };
 
 export const zh: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — 游戏与奖励门户',
-    siteDescription:
-      '轻量且可扩展的多页面游戏门户，展示热门游戏以及如 Roblox 等独立奖励页面。',
+    siteDescription: '在一个快速简洁的门户中探索热门游戏和专属奖励页面。',
   },
   common: {
     openGame: '打开 {game}',
@@ -640,7 +639,7 @@ export const zh: TranslationDict = {
     editSelections: '修改选择',
     backToHome: '返回首页',
     selectLanguage: '选择语言',
-    loadingGame: '正在加载游戏数据...',
+    loadingGame: '正在加载游戏...',
     loadErrorTitle: '无法加载游戏',
     required: '必填',
     stepOf: '第 {current} / {total} 步',
@@ -654,25 +653,21 @@ export const zh: TranslationDict = {
   },
   home: {
     trendingTitle: '热门游戏',
-    trendingSubtitle: '选择一款游戏，直接进入其独立页面与可用奖励。',
-    emptyGames: '数据文件中暂无可用游戏。',
-    heroEyebrow: '快速、独立的游戏门户',
+    trendingSubtitle: '选择一款游戏，直接进入其专属页面与可用奖励。',
+    emptyGames: '目前暂无可用游戏，请稍后再查看。',
+    heroEyebrow: '快速简洁的游戏门户',
     heroTitle: '游戏页面与奖励的统一中心',
-    heroSubtitle:
-      '每款游戏均拥有独立页面与专属设计，采用简洁路由并通过单一本地 JSON 文件管理，无需后端服务器。',
+    heroSubtitle: '探索热门游戏、选择您的平台，并以流畅简洁的体验访问专属奖励页面。',
     startWith: '从 {game} 开始',
     exploreHow: '了解运作方式',
     heroFallbackSubtitle: '为每款游戏带来流畅轻巧的体验',
-    feature1Title: '清晰的两步流程',
-    feature1Body:
-      '玩家在第一步选择平台和礼包，随后经过准备页面再进入最终链接。',
-    feature2Title: '独立游戏布局',
-    feature2Body:
-      '每个路由映射至独立组件，方便后续以完全不同的风格快速添加新游戏。',
-    feature3Title: '静态 JSON 目录',
-    feature3Body:
-      '游戏卡片与目标链接直接读取自本地 JSON 文件，完整兼容 Cloudflare Pages。',
-    footerTagline: '轻量级多页面游戏门户',
+    feature1Title: '简单两步流程',
+    feature1Body: '在第一步选择平台和心仪礼包，确认无误后即可继续。',
+    feature2Title: '专属游戏页面',
+    feature2Body: '每款精选游戏均拥有独立页面，在手机和电脑端都流畅易用。',
+    feature3Title: '无需密码',
+    feature3Body: '我们绝不会要求您输入密码或隐私登录信息，只需选择偏好即可继续。',
+    footerTagline: '热门游戏与奖励中心',
   },
   roblox: {
     offerBadge: '当前可用且已更新',
@@ -723,18 +718,15 @@ export const zh: TranslationDict = {
       },
       'which-username': {
         question: '需要填写密码吗？',
-        answer:
-          '绝对不要填写密码。只需输入公开的用户名或个人资料 ID 即可。',
+        answer: '绝对不要填写密码。只需输入公开的用户名或个人资料 ID 即可。',
       },
       'change-selection': {
         question: '可以更改平台或礼包吗？',
-        answer:
-          '可以。继续前或从下一步返回时均可随时自由修改。',
+        answer: '可以。继续前或从下一步返回时均可随时自由修改。',
       },
       'data-privacy': {
-        question: '我的选择保存在哪里？',
-        answer:
-          '仅临时保存在浏览器 sessionStorage 中用于传递至第二步，关闭标签页后自动清除。',
+        question: '我的选择会保持私密吗？',
+        answer: '会的。您的选择仅在本次访问期间临时保留，关闭标签页后会自动清除。',
       },
     },
   },
@@ -767,18 +759,18 @@ export const zh: TranslationDict = {
       },
       ready: {
         title: '准备就绪',
-        description: '最终跳转链接已准备完成',
+        description: '一切已就绪，可前往下一步',
       },
     },
     statusDone: '已完成',
     statusActive: '处理中...',
     statusPending: '等待中',
     continueToOffer: '前往目标页面',
-    newTabHint: '将在新标签页中打开配置的目标链接。',
+    newTabHint: '页面将在新标签页中打开。',
     waitHint: '进度达到 100% 后将显示跳转按钮。',
   },
   notFound: {
     title: '页面未找到',
-    description: '您访问的链接不可用，或该游戏尚未添加。',
+    description: '您访问的页面当前不可用。',
   },
 };

@@ -6,18 +6,22 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
+  Flame,
   HelpCircle,
   Monitor,
   ShieldCheck,
   Smartphone,
   TabletSmartphone,
   User,
+  Zap,
 } from 'lucide-react';
-import { GameIcon } from '../../../components/GameIcon';
+import robuxLogo from '../../../assets/images/Robux_Logo.webp';
+import robuxCoin from '../../../assets/images/Robux_coins_Black.svg.png';
 import { LanguageSelector } from '../../../components/LanguageSelector';
 import { interpolate, useI18n } from '../../../i18n';
 import type { GamePageProps, PlatformId, RobloxSelection } from '../../../types/game';
 import {
+  DEFAULT_ROBLOX_PACKAGE_ID,
   ROBLOX_FAQ_IDS,
   ROBLOX_PACKAGES,
   ROBLOX_PLATFORMS,
@@ -76,17 +80,20 @@ export function RobloxPage({ game }: GamePageProps) {
   const [packageId, setPackageId] = useState<RobloxPackageId>(() => {
     try {
       const raw = sessionStorage.getItem(ROBLOX_STORAGE_KEY);
-      if (!raw) return 'rbx-1700';
+      if (!raw) return DEFAULT_ROBLOX_PACKAGE_ID;
       const parsed = JSON.parse(raw) as Partial<RobloxSelection>;
       const match = ROBLOX_PACKAGES.find((pkg) => pkg.id === parsed.packageId);
-      return match ? match.id : 'rbx-1700';
+      return match ? match.id : DEFAULT_ROBLOX_PACKAGE_ID;
     } catch {
-      return 'rbx-1700';
+      return DEFAULT_ROBLOX_PACKAGE_ID;
     }
   });
   const [errorKey, setErrorKey] = useState<'empty' | 'short' | null>(null);
   const [isFaqOpen, setIsFaqOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<FaqId | null>(ROBLOX_FAQ_IDS[0]);
+
+  const selectedPackage =
+    ROBLOX_PACKAGES.find((p) => p.id === packageId) ?? ROBLOX_PACKAGES[0];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,7 +108,6 @@ export function RobloxPage({ game }: GamePageProps) {
     }
 
     const selectedPlatform = ROBLOX_PLATFORMS.find((p) => p.id === platformId)!;
-    const selectedPackage = ROBLOX_PACKAGES.find((p) => p.id === packageId)!;
 
     const payload: RobloxSelection = {
       username: cleaned,
@@ -150,26 +156,26 @@ export function RobloxPage({ game }: GamePageProps) {
       </header>
 
       <main className="flex-1 w-full max-w-lg mx-auto px-4 pt-2 pb-12">
-        <div className="bg-[#FFFFFF] rounded-3xl shadow-[0_12px_40px_rgba(17,24,39,0.07)] border border-[#E5E7EB]/80 overflow-hidden">
-          {/* Card Header */}
-          <div className="px-6 pt-7 pb-6 text-center border-b border-[#F3F4F6]">
+        <div className="bg-[#FFFFFF] rounded-3xl shadow-[0_14px_44px_rgba(17,24,39,0.08)] border border-[#E5E7EB]/80 overflow-hidden">
+          {/* Card Header with Uploaded Roblox Logo */}
+          <div className="relative px-6 pt-7 pb-6 text-center border-b border-[#F3F4F6] bg-gradient-to-b from-[#EFF6FF]/65 via-[#FFFFFF] to-[#FFFFFF]">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] border border-[#22C55E] px-3.5 py-1 text-xs font-semibold text-[#059669] mb-5">
               <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A] shrink-0" />
               <span>{t.roblox.offerBadge}</span>
             </div>
 
             <div className="flex justify-center mb-4">
-              <GameIcon
-                src={game.icon}
-                alt={game.title}
-                themeColor={game.themeColor}
-                size="xl"
-                className="shadow-[0_10px_25px_rgba(17,24,39,0.14)]"
-              />
+              <div className="relative">
+                <img
+                  src={robuxLogo}
+                  alt={game.title}
+                  className="h-20 w-20 sm:h-[88px] sm:w-[88px] object-contain drop-shadow-[0_12px_22px_rgba(37,99,235,0.28)] select-none"
+                />
+              </div>
             </div>
 
             <h1
-              className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#111827] leading-snug"
+              className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#111827] leading-snug"
               style={{ textWrap: 'balance' }}
             >
               {interpolate(t.roblox.pageTitle, { game: game.title })}
@@ -180,7 +186,7 @@ export function RobloxPage({ game }: GamePageProps) {
           </div>
 
           {/* Interactive Form */}
-          <form onSubmit={handleSubmit} noValidate className="p-6 space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-6 space-y-6">
             {/* Step 1: Username */}
             <div>
               <label
@@ -216,10 +222,10 @@ export function RobloxPage({ game }: GamePageProps) {
                   placeholder={t.roblox.usernamePlaceholder}
                   aria-invalid={Boolean(errorMessage)}
                   aria-describedby={errorMessage ? 'username-error' : undefined}
-                  className={`w-full min-h-[48px] rounded-xl bg-[#F9FAFB] ps-10 pe-4 text-sm font-medium text-[#111827] text-start placeholder:text-[#6B7280]/70 transition-colors focus:outline-none ${
+                  className={`w-full min-h-[50px] rounded-2xl bg-[#F9FAFB] ps-10 pe-4 text-sm font-medium text-[#111827] text-start placeholder:text-[#6B7280]/70 transition-all focus:outline-none ${
                     errorMessage
                       ? 'border-[1.5px] border-[#DC2626] bg-[#FEF2F2]/60 focus:ring-2 focus:ring-[#DC2626]/20'
-                      : 'border border-[#E5E7EB] focus:border-[#FF7A00] focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#FF7A00]/15'
+                      : 'border border-[#E5E7EB] focus:border-[#FF7A00] focus:bg-[#FFFFFF] focus:ring-3 focus:ring-[#FF7A00]/12'
                   }`}
                 />
               </div>
@@ -259,9 +265,9 @@ export function RobloxPage({ game }: GamePageProps) {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setPlatformId(platform.id)}
-                      className={`relative flex flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3.5 min-h-[86px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
+                      className={`relative flex flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-3.5 min-h-[88px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
                         isSelected
-                          ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_4px_14px_rgba(255,122,0,0.14)]'
+                          ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_0_0_3px_rgba(255,122,0,0.08),0_4px_14px_rgba(255,122,0,0.12)]'
                           : 'bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#FF7A00]/50 hover:bg-[#FFFFFF]'
                       }`}
                     >
@@ -275,9 +281,7 @@ export function RobloxPage({ game }: GamePageProps) {
                       )}
                       {renderPlatformIcon(platform.id, isSelected)}
                       <span
-                        className={`text-xs font-bold bidi-isolate ${
-                          isSelected ? 'text-[#111827]' : 'text-[#111827]/85'
-                        }`}
+                        className="text-xs font-bold text-[#111827] bidi-isolate"
                         style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {platform.label}
@@ -291,7 +295,7 @@ export function RobloxPage({ game }: GamePageProps) {
               </div>
             </div>
 
-            {/* Step 3: Tiered Packages */}
+            {/* Step 3: Clean Robux Coin Amount Cards */}
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-[#111827] mb-2.5">
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FEF2F2] text-xs font-bold text-[#E11D48] tabular-nums bidi-isolate">
@@ -307,7 +311,6 @@ export function RobloxPage({ game }: GamePageProps) {
               >
                 {ROBLOX_PACKAGES.map((pkg) => {
                   const isSelected = packageId === pkg.id;
-                  const copy = t.roblox.packages[pkg.id];
                   return (
                     <button
                       key={pkg.id}
@@ -315,57 +318,76 @@ export function RobloxPage({ game }: GamePageProps) {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setPackageId(pkg.id)}
-                      className={`w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 min-h-[64px] text-start transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
+                      className={`group w-full flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 min-h-[60px] text-start transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] ${
                         isSelected
-                          ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_6px_18px_rgba(255,122,0,0.12)]'
+                          ? 'bg-[#FFF7ED] border-2 border-[#FF7A00] shadow-[0_0_0_4px_rgba(255,122,0,0.08),0_6px_16px_rgba(255,122,0,0.12)]'
                           : 'bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#FF7A00]/50 hover:bg-[#FFFFFF]'
                       }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      {/* Coin icon + bold Robux amount */}
+                      <div className="flex items-center gap-3.5 min-w-0">
                         <span
-                          aria-hidden="true"
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-150 ${
                             isSelected
-                              ? 'border-[#FF7A00] bg-[#FF7A00] text-white'
-                              : 'border-[#E5E7EB] bg-[#FFFFFF]'
+                              ? 'scale-105 bg-[#FFFFFF] shadow-[0_2px_8px_rgba(17,24,39,0.08)]'
+                              : 'group-hover:scale-105'
                           }`}
                         >
-                          {isSelected && <Check className="h-3 w-3" strokeWidth={3} />}
+                          <img
+                            src={robuxCoin}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-7 w-7 object-contain select-none"
+                          />
                         </span>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-bold text-[#111827] truncate">
-                              {copy.label}
-                            </span>
-                            {pkg.badge === 'Popular' && (
-                              <span className="inline-flex items-center rounded-md bg-[#DCFCE7] border border-[#22C55E] px-2 py-0.5 text-[11px] font-bold text-[#059669] leading-none whitespace-nowrap bidi-isolate">
-                                Popular
-                              </span>
-                            )}
-                            {pkg.badge === 'Fast' && (
-                              <span className="inline-flex items-center rounded-md bg-[#2563EB] px-2 py-0.5 text-[11px] font-bold text-white leading-none whitespace-nowrap bidi-isolate">
-                                Fast
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-0.5 text-xs text-[#6B7280] leading-snug">
-                            {copy.description}
-                          </p>
+
+                        <div className="flex items-baseline gap-1.5 min-w-0">
+                          <span
+                            className="text-xl font-extrabold tracking-tight text-[#111827] tabular-nums leading-none bidi-isolate"
+                            style={{ fontFamily: 'var(--font-display)' }}
+                          >
+                            {pkg.amount}
+                          </span>
+                          <span className="text-xs font-semibold text-[#6B7280] leading-none bidi-isolate">
+                            Robux
+                          </span>
                         </div>
                       </div>
 
-                      <div className="shrink-0 text-end">
-                        <span
-                          className={`block text-base font-extrabold tabular-nums leading-none bidi-isolate ${
-                            isSelected ? 'text-[#E11D48]' : 'text-[#111827]'
-                          }`}
-                          style={{ fontFamily: 'var(--font-display)' }}
-                        >
-                          {pkg.amount}
-                        </span>
-                        <span className="mt-1 block text-[11px] font-medium text-[#6B7280] leading-none bidi-isolate">
-                          Robux
-                        </span>
+                      {/* Trailing badge + active check indicator */}
+                      <div className="flex items-center gap-2 shrink-0">
+                        {pkg.badge === 'Popular' && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#16A34A] px-3 py-1 text-[11px] font-bold text-white leading-none whitespace-nowrap shadow-[0_2px_8px_rgba(22,163,74,0.28)] bidi-isolate">
+                            <Flame
+                              className="h-3 w-3 text-[#FDE047] fill-[#FDE047] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>Popular</span>
+                          </span>
+                        )}
+                        {pkg.badge === 'Fast' && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] px-3 py-1 text-[11px] font-bold text-white leading-none whitespace-nowrap shadow-[0_2px_8px_rgba(37,99,235,0.28)] bidi-isolate">
+                            <Zap
+                              className="h-3 w-3 text-[#FDE047] fill-[#FDE047] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>Fast</span>
+                          </span>
+                        )}
+                        {!pkg.badge && (
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${
+                              isSelected
+                                ? 'border-[#FF7A00] bg-[#FF7A00] text-white'
+                                : 'border-[#D1D5DB] bg-[#FFFFFF]'
+                            }`}
+                          >
+                            {isSelected && (
+                              <Check className="h-3 w-3" strokeWidth={3} />
+                            )}
+                          </span>
+                        )}
                       </div>
                     </button>
                   );
@@ -376,10 +398,10 @@ export function RobloxPage({ game }: GamePageProps) {
             {/* Submit CTA */}
             <button
               type="submit"
-              className="w-full min-h-[52px] flex items-center justify-center gap-2 rounded-2xl bg-[#FF7A00] hover:bg-[#FF6B00] active:scale-[0.99] text-white text-base font-bold transition-all duration-150 shadow-[0_10px_24px_rgba(255,122,0,0.3)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.36)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
+              className="group relative w-full min-h-[56px] flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-[#FF8A1A] to-[#FF6A00] hover:from-[#FF7F0A] hover:to-[#F26000] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] text-white text-base font-bold tracking-tight transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_28px_rgba(255,115,0,0.34)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_34px_rgba(255,107,0,0.42)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
             >
               <span>{t.roblox.continueBtn}</span>
-              <ForwardArrow className="h-5 w-5" />
+              <ForwardArrow className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </button>
           </form>
 

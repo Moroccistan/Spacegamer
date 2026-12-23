@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Compass, Layers, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Compass, Layers, ShieldCheck, Zap } from 'lucide-react';
 import { GameIcon } from '../components/GameIcon';
 import { SiteHeader } from '../components/SiteHeader';
 import { useGames } from '../hooks/useGames';
@@ -203,7 +203,7 @@ export function HomePage() {
           </div>
 
           <div className="pt-4">
-            <Compass className="h-5 w-5 text-[#E11D48] mb-3" strokeWidth={2} />
+            <ShieldCheck className="h-5 w-5 text-[#059669] mb-3" strokeWidth={2} />
             <h3 className="text-base font-bold text-[#111827]">
               {t.home.feature3Title}
             </h3>

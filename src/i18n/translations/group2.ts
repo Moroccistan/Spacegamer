@@ -4,7 +4,7 @@ export const ar: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — مركز الألعاب والمكافآت',
     siteDescription:
-      'بوابة ألعاب خفيفة وقابلة للتوسع تعرض الألعاب الرائجة وصفحات المكافآت المستقلة مثل Roblox.',
+      'اكتشف الألعاب الرائجة وصفحات المكافآت المخصصة في بوابة سريعة وبسيطة.',
   },
   common: {
     openGame: 'افتح {game}',
@@ -12,7 +12,7 @@ export const ar: TranslationDict = {
     editSelections: 'تعديل الاختيارات',
     backToHome: 'العودة إلى الصفحة الرئيسية',
     selectLanguage: 'اختر اللغة',
-    loadingGame: 'جاري تحميل بيانات اللعبة...',
+    loadingGame: 'جاري تحميل اللعبة...',
     loadErrorTitle: 'تعذّر تحميل اللعبة',
     required: 'مطلوب',
     stepOf: 'الخطوة {current} من {total}',
@@ -26,25 +26,25 @@ export const ar: TranslationDict = {
   },
   home: {
     trendingTitle: 'الألعاب الرائجة',
-    trendingSubtitle: 'اختر لعبتك للانتقال مباشرة إلى صفحتها المستقلة ومكافآتها.',
-    emptyGames: 'لا توجد ألعاب مضافة حاليًا في ملف البيانات.',
-    heroEyebrow: 'بوابة سريعة ومستقلة للألعاب',
+    trendingSubtitle: 'اختر لعبتك للانتقال مباشرة إلى صفحتها المخصصة ومكافآتها.',
+    emptyGames: 'لا توجد ألعاب متاحة حاليًا. يُرجى المحاولة لاحقًا.',
+    heroEyebrow: 'بوابة ألعاب سريعة وبسيطة',
     heroTitle: 'مركز موحّد لصفحات الألعاب والمكافآت',
     heroSubtitle:
-      'تعمل كل لعبة عبر صفحة مستقلة وتصميم خاص بها مع توجيه نظيف وسريع، وتُدار جميع البيانات بسهولة من ملف JSON محلي واحد دون الحاجة إلى خادم خلفي.',
+      'اكتشف الألعاب الرائجة، اختر منصتك وانتقل بسهولة إلى صفحات المكافآت المخصصة بتجربة سريعة ومريحة.',
     startWith: 'ابدأ مع {game}',
     exploreHow: 'استكشف طريقة العمل',
     heroFallbackSubtitle: 'تجربة سريعة وخفيفة لكل لعبة',
-    feature1Title: 'تدفق من خطوتين واضح',
+    feature1Title: 'خطوتان سريعتان وواضحتان',
     feature1Body:
-      'يختار اللاعب المنصة والحزمة في الخطوة الأولى، ثم يمر بصفحة تجهيز واضحة تسبق الرابط النهائي.',
-    feature2Title: 'تصميم مستقل لكل لعبة',
+      'اختر منصتك وحزمتك المفضلة في الخطوة الأولى، ثم راجع اختياراتك قبل المتابعة.',
+    feature2Title: 'صفحات مخصصة لكل لعبة',
     feature2Body:
-      'كل رابط يرتبط بمكوّن مستقل داخل مجلد الألعاب، ما يتيح إضافة ألعاب جديدة بتصاميم مختلفة دون التأثير على البقية.',
-    feature3Title: 'إدارة عبر JSON ثابت',
+      'تتمتع كل لعبة مميزة بصفحة مستقلة مصممة لتعمل بسلاسة على الهواتف والحواسيب.',
+    feature3Title: 'بدون كلمات مرور',
     feature3Body:
-      'تُقرأ بطاقات الألعاب وروابطها النهائية مباشرة من ملف البيانات المحلي مع دعم كامل لـ Cloudflare Pages.',
-    footerTagline: 'واجهة خفيفة متعددة الصفحات للألعاب',
+      'لا نطلب أبدًا كلمات المرور أو بيانات الدخول الخاصة؛ فقط حدد اختياراتك وتابع.',
+    footerTagline: 'مركزك للألعاب الرائجة والمكافآت',
   },
   roblox: {
     offerBadge: 'عرض متاح ومحدّث',
@@ -92,12 +92,12 @@ export const ar: TranslationDict = {
       'how-it-works': {
         question: 'كيف أحصل على الحزمة بعد اختيارها؟',
         answer:
-          'قم بكتابة اسم المستخدم الخاص بك بدقة، اختر جهازك المفضل ثم حدد الحزمة المناسبة واضغط على "متابعة الآن". ستنتقل إلى صفحة التجهيز ثم يظهر زر الانتقال إلى الصفحة المحددة لإكمال الخطوة الأخيرة.',
+          'قم بكتابة اسم المستخدم الخاص بك بدقة، اختر جهازك المفضل ثم حدد الحزمة المناسبة واضغط على "متابعة الآن". ستنتقل إلى صفحة التجهيز ثم يظهر زر الانتقال لإكمال الخطوة الأخيرة.',
       },
       'which-username': {
         question: 'هل أكتب كلمة المرور أم اسم المستخدم فقط؟',
         answer:
-          'لا تحتاج لإدخال أي كلمة مرور مطلقًا. يكفي إدخال اسم المستخدم (Username) أو المعرّف الظاهر في ملفك الشخصي داخل اللعبة لربط اختيارك خلال خطوات المتابعة.',
+          'لا تحتاج لإدخال أي كلمة مرور مطلقًا. يكفي إدخال اسم المستخدم العام أو المعرّف الظاهر في ملفك الشخصي.',
       },
       'change-selection': {
         question: 'هل يمكنني تعديل المنصة أو الحزمة قبل المتابعة؟',
@@ -105,9 +105,9 @@ export const ar: TranslationDict = {
           'نعم، يمكنك التبديل بحرية بين المنصات (Android و iPhone و PC) وبين جميع الحزم المتدرجة قبل الضغط على زر المتابعة، كما يمكنك العودة من صفحة الخطوة التالية لتعديل بياناتك في أي وقت.',
       },
       'data-privacy': {
-        question: 'أين تُحفظ اختياراتي في هذه الصفحة؟',
+        question: 'هل تبقى اختياراتي خاصة؟',
         answer:
-          'يتم حفظ اختياراتك مؤقتًا داخل متصفحك فقط عبر sessionStorage لتمريرها إلى الخطوة الثانية، وتُمسح تلقائيًا بمجرد إغلاق التبويب دون إرسالها إلى أي خادم خارجي.',
+          'نعم، تُحفظ اختياراتك مؤقتًا أثناء زيارتك الحالية فقط لتمريرها إلى الخطوة التالية، وتُمسح تلقائيًا بمجرد إغلاق الصفحة.',
       },
     },
   },
@@ -141,19 +141,19 @@ export const ar: TranslationDict = {
       },
       ready: {
         title: 'جاهز للانتقال',
-        description: 'تم إعداد رابط المتابعة النهائي بنجاح',
+        description: 'كل شيء جاهز للانتقال إلى الخطوة التالية',
       },
     },
     statusDone: 'مكتمل',
     statusActive: 'جاري...',
     statusPending: 'قيد الانتظار',
     continueToOffer: 'الانتقال إلى الصفحة',
-    newTabHint: 'سيتم فتح الرابط المحدد في ملف الإعدادات ضمن نافذة جديدة.',
+    newTabHint: 'ستُفتح الصفحة في نافذة جديدة.',
     waitHint: 'سيظهر زر الانتقال فور وصول المؤشر إلى 100%.',
   },
   notFound: {
     title: 'الصفحة غير موجودة',
-    description: 'الرابط الذي حاولت الوصول إليه غير متوفر أو لم تتم إضافة هذه اللعبة بعد.',
+    description: 'الصفحة التي حاولت الوصول إليها غير متوفرة حاليًا.',
   },
 };
 
@@ -161,7 +161,7 @@ export const id: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Portal Game & Hadiah',
     siteDescription:
-      'Portal game ringan dan skalabel dengan game populer serta halaman hadiah mandiri seperti Roblox.',
+      'Temukan game populer dan halaman hadiah khusus dalam satu portal cepat dan sederhana.',
   },
   common: {
     openGame: 'Buka {game}',
@@ -169,7 +169,7 @@ export const id: TranslationDict = {
     editSelections: 'Ubah Pilihan',
     backToHome: 'Kembali ke Beranda',
     selectLanguage: 'Pilih bahasa',
-    loadingGame: 'Memuat data game...',
+    loadingGame: 'Memuat game...',
     loadErrorTitle: 'Gagal memuat game',
     required: 'Wajib',
     stepOf: 'Langkah {current} dari {total}',
@@ -183,25 +183,25 @@ export const id: TranslationDict = {
   },
   home: {
     trendingTitle: 'Game Populer',
-    trendingSubtitle: 'Pilih game untuk membuka halaman mandiri dan hadiah yang tersedia.',
-    emptyGames: 'Belum ada game yang terdaftar di file data saat ini.',
-    heroEyebrow: 'Portal game cepat & independen',
+    trendingSubtitle: 'Pilih game untuk membuka halaman khusus dan hadiah yang tersedia.',
+    emptyGames: 'Belum ada game yang tersedia saat ini. Cek kembali nanti.',
+    heroEyebrow: 'Portal game cepat & sederhana',
     heroTitle: 'Pusat terpadu untuk halaman game & hadiah',
     heroSubtitle:
-      'Setiap game memiliki halaman dan desain terpisah dengan URL bersih, dikelola dari satu file JSON statis tanpa backend.',
+      'Temukan game populer, pilih platform Anda, dan akses halaman hadiah khusus dengan pengalaman yang cepat dan mudah.',
     startWith: 'Mulai dengan {game}',
     exploreHow: 'Cara kerja',
     heroFallbackSubtitle: 'Pengalaman cepat dan ringan untuk setiap game',
-    feature1Title: 'Alur dua langkah yang jelas',
+    feature1Title: 'Dua langkah cepat',
     feature1Body:
-      'Pemain memilih platform dan paket di langkah pertama, lalu melewati halaman persiapan sebelum tautan akhir.',
-    feature2Title: 'Desain mandiri per game',
+      'Pilih platform dan paket favorit di langkah pertama, lalu tinjau pilihan Anda sebelum melanjutkan.',
+    feature2Title: 'Halaman khusus per game',
     feature2Body:
-      'Setiap rute terhubung ke komponen terpisah sehingga game baru bisa hadir dengan tampilan berbeda.',
-    feature3Title: 'Katalog JSON statis',
+      'Setiap game unggulan memiliki halaman tersendiri yang nyaman dibuka di ponsel maupun desktop.',
+    feature3Title: 'Tanpa kata sandi',
     feature3Body:
-      'Kartu game dan tautan tujuan dimuat langsung dari file JSON lokal yang siap untuk Cloudflare Pages.',
-    footerTagline: 'Portal game multi-halaman ringan',
+      'Kami tidak pernah meminta kata sandi atau info login pribadi—cukup pilih preferensi Anda dan lanjutkan.',
+    footerTagline: 'Pusat game populer dan hadiah Anda',
   },
   roblox: {
     offerBadge: 'Penawaran tersedia & terbaru',
@@ -262,9 +262,9 @@ export const id: TranslationDict = {
           'Ya, Anda bebas mengubah pilihan sebelum melanjutkan atau kembali dari halaman berikutnya.',
       },
       'data-privacy': {
-        question: 'Di mana pilihan saya disimpan?',
+        question: 'Apakah pilihan saya tetap pribadi?',
         answer:
-          'Pilihan hanya disimpan sementara di browser Anda melalui sessionStorage dan otomatis terhapus saat tab ditutup.',
+          'Ya. Pilihan hanya disimpan sementara selama kunjungan Anda untuk dibawa ke langkah berikutnya dan terhapus saat tab ditutup.',
       },
     },
   },
@@ -290,7 +290,7 @@ export const id: TranslationDict = {
       },
       prepare: {
         title: 'Menyiapkan paket',
-        description: 'Mengatur detail paket hadiah yang diminta',
+        description: 'Menyiapkan detail paket hadiah yang diminta',
       },
       verify: {
         title: 'Memverifikasi data',
@@ -298,19 +298,19 @@ export const id: TranslationDict = {
       },
       ready: {
         title: 'Siap melanjutkan',
-        description: 'Tautan akhir Anda sudah siap dibuka',
+        description: 'Semua siap untuk langkah berikutnya',
       },
     },
     statusDone: 'Selesai',
     statusActive: 'Proses...',
     statusPending: 'Menunggu',
     continueToOffer: 'Lanjut ke Halaman',
-    newTabHint: 'Tautan tujuan akan dibuka di tab baru.',
+    newTabHint: 'Halaman akan dibuka di tab baru.',
     waitHint: 'Tombol lanjut akan muncul saat progres mencapai 100%.',
   },
   notFound: {
     title: 'Halaman tidak ditemukan',
-    description: 'Tautan yang Anda buka tidak tersedia atau game ini belum ditambahkan.',
+    description: 'Halaman yang Anda buka tidak tersedia saat ini.',
   },
 };
 
@@ -318,7 +318,7 @@ export const ru: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Портал игр и наград',
     siteDescription:
-      'Лёгкий и масштабируемый игровой портал с популярными играми и отдельными страницами наград, например Roblox.',
+      'Находите популярные игры и отдельные страницы наград на быстром и удобном портале.',
   },
   common: {
     openGame: 'Открыть {game}',
@@ -326,7 +326,7 @@ export const ru: TranslationDict = {
     editSelections: 'Изменить выбор',
     backToHome: 'На главную',
     selectLanguage: 'Выбрать язык',
-    loadingGame: 'Загрузка данных игры...',
+    loadingGame: 'Загрузка игры...',
     loadErrorTitle: 'Не удалось загрузить игру',
     required: 'Обязательно',
     stepOf: 'Шаг {current} из {total}',
@@ -341,24 +341,24 @@ export const ru: TranslationDict = {
   home: {
     trendingTitle: 'Популярные игры',
     trendingSubtitle: 'Выберите игру, чтобы перейти на её отдельную страницу и к наградам.',
-    emptyGames: 'В файле данных пока нет добавленных игр.',
-    heroEyebrow: 'Быстрый и независимый игровой портал',
+    emptyGames: 'Сейчас нет доступных игр. Загляните позже.',
+    heroEyebrow: 'Быстрый и удобный игровой портал',
     heroTitle: 'Единый центр игровых страниц и наград',
     heroSubtitle:
-      'У каждой игры своя независимая страница и дизайн с чистыми адресами, управляемая через локальный JSON-файл без сервера.',
+      'Открывайте популярные игры, выбирайте платформу и переходите на страницы наград легко и быстро.',
     startWith: 'Начать с {game}',
     exploreHow: 'Как это работает',
     heroFallbackSubtitle: 'Лёгкий и быстрый интерфейс для каждой игры',
-    feature1Title: 'Понятный путь в два шага',
+    feature1Title: 'Понятные два шага',
     feature1Body:
-      'Сначала игрок выбирает платформу и набор, затем проходит страницу подготовки перед финальной ссылкой.',
-    feature2Title: 'Независимые макеты игр',
+      'Выберите платформу и набор на первом шаге, затем проверьте свой выбор перед переходом.',
+    feature2Title: 'Отдельные страницы игр',
     feature2Body:
-      'Каждый маршрут подключён к отдельному компоненту, что позволяет добавлять игры с разным оформлением.',
-    feature3Title: 'Статический каталог JSON',
+      'У каждой игры своя удобная страница, адаптированная для телефона и компьютера.',
+    feature3Title: 'Без паролей',
     feature3Body:
-      'Карточки и конечные ссылки загружаются прямо из локального JSON-файла с поддержкой Cloudflare Pages.',
-    footerTagline: 'Лёгкий многостраничный игровой портал',
+      'Мы никогда не запрашиваем пароли или личные данные для входа — просто выберите параметры и продолжите.',
+    footerTagline: 'Ваш центр популярных игр и наград',
   },
   roblox: {
     offerBadge: 'Доступное и актуальное предложение',
@@ -419,9 +419,9 @@ export const ru: TranslationDict = {
           'Да, выбор можно свободно менять до перехода или вернуться с предыдущего шага.',
       },
       'data-privacy': {
-        question: 'Где сохраняются мои данные?',
+        question: 'Сохраняется ли конфиденциальность выбора?',
         answer:
-          'Выбор временно хранится только в браузере через sessionStorage и удаляется при закрытии вкладки.',
+          'Да. Выбор временно сохраняется только на время текущего визита и удаляется при закрытии вкладки.',
       },
     },
   },
@@ -455,19 +455,19 @@ export const ru: TranslationDict = {
       },
       ready: {
         title: 'Готово к переходу',
-        description: 'Финальная ссылка успешно подготовлена',
+        description: 'Всё готово для следующего шага',
       },
     },
     statusDone: 'Готово',
     statusActive: 'Выполняется...',
     statusPending: 'Ожидание',
     continueToOffer: 'Перейти на страницу',
-    newTabHint: 'Указанная ссылка откроется в новой вкладке.',
+    newTabHint: 'Страница откроется в новой вкладке.',
     waitHint: 'Кнопка появится, когда прогресс достигнет 100%.',
   },
   notFound: {
     title: 'Страница не найдена',
-    description: 'Запрошенная ссылка недоступна или эта игра ещё не добавлена.',
+    description: 'Запрошенная страница сейчас недоступна.',
   },
 };
 
@@ -475,7 +475,7 @@ export const it: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Portale Giochi e Ricompense',
     siteDescription:
-      'Un portale di giochi leggero e scalabile con titoli di tendenza e pagine dedicate come Roblox.',
+      'Scopri i giochi di tendenza e le pagine dedicate alle ricompense in un portale rapido e semplice.',
   },
   common: {
     openGame: 'Apri {game}',
@@ -483,7 +483,7 @@ export const it: TranslationDict = {
     editSelections: 'Modifica scelte',
     backToHome: 'Torna alla home',
     selectLanguage: 'Seleziona lingua',
-    loadingGame: 'Caricamento dati del gioco...',
+    loadingGame: 'Caricamento gioco...',
     loadErrorTitle: 'Impossibile caricare il gioco',
     required: 'Obbligatorio',
     stepOf: 'Passo {current} di {total}',
@@ -498,24 +498,24 @@ export const it: TranslationDict = {
   home: {
     trendingTitle: 'Giochi di tendenza',
     trendingSubtitle: 'Scegli un gioco per aprire la sua pagina dedicata e le ricompense.',
-    emptyGames: 'Al momento non ci sono giochi nel file dati.',
-    heroEyebrow: 'Portale giochi veloce e indipendente',
+    emptyGames: 'Non ci sono giochi disponibili al momento. Riprova più tardi.',
+    heroEyebrow: 'Portale giochi veloce e semplice',
     heroTitle: 'Un hub unico per pagine di giochi e ricompense',
     heroSubtitle:
-      'Ogni gioco ha la propria pagina e grafica indipendente con URL puliti, gestito da un file JSON statico senza backend.',
+      'Scopri i giochi più richiesti, scegli la tua piattaforma e accedi rapidamente alle pagine ricompense dedicate.',
     startWith: 'Inizia con {game}',
     exploreHow: 'Come funziona',
     heroFallbackSubtitle: 'Un’esperienza leggera e veloce per ogni gioco',
-    feature1Title: 'Percorso chiaro in due passi',
+    feature1Title: 'Percorso rapido in due passi',
     feature1Body:
-      'Il giocatore sceglie piattaforma e pacchetto nel primo passo, poi completa la preparazione prima del link finale.',
-    feature2Title: 'Layout indipendenti',
+      'Scegli piattaforma e pacchetto nel primo passo e controlla la selezione prima di continuare.',
+    feature2Title: 'Pagine dedicate ai giochi',
     feature2Body:
-      'Ogni rotta è collegata a un componente isolato per aggiungere nuovi giochi con design completamente diversi.',
-    feature3Title: 'Catalogo JSON statico',
+      'Ogni gioco in evidenza ha una propria pagina pensata per essere fluida su smartphone e computer.',
+    feature3Title: 'Nessuna password richiesta',
     feature3Body:
-      'Schede e link finali vengono letti da un file JSON locale con pieno supporto a Cloudflare Pages.',
-    footerTagline: 'Portale giochi multipagina leggero',
+      'Non chiediamo mai password o credenziali private: scegli semplicemente le tue preferenze e continua.',
+    footerTagline: 'Il tuo hub per giochi di tendenza e ricompense',
   },
   roblox: {
     offerBadge: 'Offerta disponibile e aggiornata',
@@ -576,9 +576,9 @@ export const it: TranslationDict = {
           'Sì, puoi cambiare liberamente prima di proseguire o tornare indietro dal passo successivo.',
       },
       'data-privacy': {
-        question: 'Dove vengono salvate le mie scelte?',
+        question: 'Le mie scelte restano private?',
         answer:
-          'Vengono salvate temporaneamente nel browser tramite sessionStorage e cancellate alla chiusura della scheda.',
+          'Sì. Vengono conservate solo temporaneamente durante la visita corrente e rimosse alla chiusura della scheda.',
       },
     },
   },
@@ -604,7 +604,7 @@ export const it: TranslationDict = {
       },
       prepare: {
         title: 'Preparazione pacchetto',
-        description: 'Configurazione dei dettagli del premio richiesto',
+        description: 'Preparazione dei dettagli del premio richiesto',
       },
       verify: {
         title: 'Verifica dati',
@@ -612,19 +612,19 @@ export const it: TranslationDict = {
       },
       ready: {
         title: 'Pronto per continuare',
-        description: 'Il link finale è pronto all’apertura',
+        description: 'Tutto pronto per il passo successivo',
       },
     },
     statusDone: 'Completato',
     statusActive: 'In corso...',
     statusPending: 'In attesa',
     continueToOffer: 'Vai alla pagina',
-    newTabHint: 'Il link configurato si aprirà in una nuova scheda.',
+    newTabHint: 'La pagina si aprirà in una nuova scheda.',
     waitHint: 'Il pulsante apparirà quando il progresso raggiungerà il 100%.',
   },
   notFound: {
     title: 'Pagina non trovata',
-    description: 'Il link aperto non è disponibile o questo gioco non è ancora stato aggiunto.',
+    description: 'La pagina richiesta non è disponibile al momento.',
   },
 };
 
@@ -632,7 +632,7 @@ export const tr: TranslationDict = {
   meta: {
     siteTitle: 'Spacestan Games Hub — Oyun ve Ödül Portalı',
     siteDescription:
-      'Popüler oyunları ve Roblox gibi bağımsız ödül sayfalarını sunan hafif, ölçeklenebilir oyun portalı.',
+      'Popüler oyunları ve özel ödül sayfalarını hızlı ve sade bir portalda keşfedin.',
   },
   common: {
     openGame: '{game} aç',
@@ -640,7 +640,7 @@ export const tr: TranslationDict = {
     editSelections: 'Seçimleri düzenle',
     backToHome: 'Ana sayfaya dön',
     selectLanguage: 'Dil seç',
-    loadingGame: 'Oyun verileri yükleniyor...',
+    loadingGame: 'Oyun yükleniyor...',
     loadErrorTitle: 'Oyun yüklenemedi',
     required: 'Gerekli',
     stepOf: 'Adım {current} / {total}',
@@ -654,25 +654,25 @@ export const tr: TranslationDict = {
   },
   home: {
     trendingTitle: 'Popüler Oyunlar',
-    trendingSubtitle: 'Bağımsız sayfasını ve ödüllerini açmak için bir oyun seçin.',
-    emptyGames: 'Şu anda veri dosyasında eklenmiş oyun yok.',
-    heroEyebrow: 'Hızlı ve bağımsız oyun portalı',
+    trendingSubtitle: 'Özel sayfasını ve ödüllerini açmak için bir oyun seçin.',
+    emptyGames: 'Şu anda mevcut oyun bulunmuyor. Daha sonra tekrar kontrol edin.',
+    heroEyebrow: 'Hızlı ve sade oyun portalı',
     heroTitle: 'Oyun sayfaları ve ödüller için tek merkez',
     heroSubtitle:
-      'Her oyun temiz bağlantılarla kendi bağımsız sayfasına sahiptir ve sunucuya ihtiyaç duymadan yerel JSON dosyasından yönetilir.',
+      'Popüler oyunları keşfedin, platformunuzu seçin ve özel ödül sayfalarına hızlı ve kolay şekilde ulaşın.',
     startWith: '{game} ile başla',
     exploreHow: 'Nasıl çalışır',
     heroFallbackSubtitle: 'Her oyun için hızlı ve hafif deneyim',
-    feature1Title: 'Net iki adımlı akış',
+    feature1Title: 'Hızlı iki adımlı akış',
     feature1Body:
-      'Oyuncular ilk adımda platform ve paket seçer, ardından son bağlantıdan önce hazırlık ekranını görür.',
-    feature2Title: 'Bağımsız oyun tasarımları',
+      'İlk adımda platform ve paketinizi seçin, devam etmeden önce seçiminizi gözden geçirin.',
+    feature2Title: 'Her oyuna özel sayfalar',
     feature2Body:
-      'Her rota izole bir bileşene bağlıdır; yeni oyunlar tamamen farklı tasarımlarla eklenebilir.',
-    feature3Title: 'Statik JSON kataloğu',
+      'Öne çıkan her oyun hem telefonda hem bilgisayarda akıcı çalışan kendi sayfasına sahiptir.',
+    feature3Title: 'Şifre gerekmez',
     feature3Body:
-      'Oyun kartları ve hedef bağlantılar Cloudflare Pages destekli yerel JSON dosyasından okunur.',
-    footerTagline: 'Hafif çok sayfalı oyun portalı',
+      'Hesap şifrelerinizi veya özel giriş bilgilerinizi asla istemeyiz; sadece seçiminizi yapıp devam edin.',
+    footerTagline: 'Popüler oyunlar ve ödüller merkeziniz',
   },
   roblox: {
     offerBadge: 'Güncel ve aktif teklif',
@@ -733,9 +733,9 @@ export const tr: TranslationDict = {
           'Evet, devam etmeden önce veya bir sonraki sayfadan geri dönerek dilediğiniz zaman değiştirebilirsiniz.',
       },
       'data-privacy': {
-        question: 'Seçimlerim nerede saklanıyor?',
+        question: 'Seçimlerim gizli tutuluyor mu?',
         answer:
-          'Seçimleriniz yalnızca tarayıcınızda sessionStorage ile geçici olarak tutulur ve sekme kapatıldığında silinir.',
+          'Evet. Seçimleriniz yalnızca ziyaretiniz boyunca geçici olarak saklanır ve sekme kapatıldığında silinir.',
       },
     },
   },
@@ -769,18 +769,18 @@ export const tr: TranslationDict = {
       },
       ready: {
         title: 'Geçişe hazır',
-        description: 'Son hedef bağlantınız başarıyla hazırlandı',
+        description: 'Sonraki adım için her şey hazır',
       },
     },
     statusDone: 'Tamamlandı',
     statusActive: 'Sürüyor...',
     statusPending: 'Bekliyor',
     continueToOffer: 'Sayfaya Git',
-    newTabHint: 'Tanımlanan bağlantı yeni sekmede açılır.',
+    newTabHint: 'Sayfa yeni sekmede açılacaktır.',
     waitHint: 'İlerleme %100 olduğunda geçiş düğmesi görünür.',
   },
   notFound: {
     title: 'Sayfa bulunamadı',
-    description: 'Açmaya çalıştığınız bağlantı mevcut değil veya bu oyun henüz eklenmedi.',
+    description: 'Açmaya çalıştığınız sayfa şu anda kullanılamıyor.',
   },
 };

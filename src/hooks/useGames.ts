@@ -24,20 +24,16 @@ export function useGames(): UseGamesResult {
           headers: { Accept: 'application/json' },
         });
         if (!response.ok) {
-          throw new Error(`تعذّر تحميل قائمة الألعاب (${response.status})`);
+          throw new Error('Unable to load games right now. Please try again shortly.');
         }
         const data: unknown = await response.json();
         if (!Array.isArray(data)) {
-          throw new Error('صيغة ملف البيانات غير صالحة.');
+          throw new Error('Unable to load games right now. Please try again shortly.');
         }
         setGames(data as GameEntry[]);
       } catch (err) {
         if ((err as Error).name === 'AbortError') return;
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'حدث خطأ أثناء تحميل بيانات الألعاب.'
-        );
+        setError('Unable to load games right now. Please try again shortly.');
       } finally {
         setLoading(false);
       }

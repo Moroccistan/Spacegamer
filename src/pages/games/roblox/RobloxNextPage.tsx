@@ -11,7 +11,8 @@ import {
   TabletSmartphone,
   User,
 } from 'lucide-react';
-import { GameIcon } from '../../../components/GameIcon';
+import robuxLogo from '../../../assets/images/Robux_Logo.webp';
+import robuxCoin from '../../../assets/images/Robux_coins_Black.svg.png';
 import { LanguageSelector } from '../../../components/LanguageSelector';
 import { interpolate, useI18n } from '../../../i18n';
 import type { GamePageProps, PlatformId, RobloxSelection } from '../../../types/game';
@@ -96,23 +97,21 @@ export function RobloxNextPage({ game }: GamePageProps) {
       </header>
 
       <main className="flex-1 w-full max-w-lg mx-auto px-4 pt-2 pb-12">
-        <div className="bg-[#FFFFFF] rounded-3xl shadow-[0_12px_40px_rgba(17,24,39,0.07)] border border-[#E5E7EB]/80 overflow-hidden">
+        <div className="bg-[#FFFFFF] rounded-3xl shadow-[0_14px_44px_rgba(17,24,39,0.08)] border border-[#E5E7EB]/80 overflow-hidden">
           {/* Card Header */}
-          <div className="px-6 pt-7 pb-6 text-center border-b border-[#F3F4F6]">
+          <div className="px-6 pt-7 pb-6 text-center border-b border-[#F3F4F6] bg-gradient-to-b from-[#EFF6FF]/65 via-[#FFFFFF] to-[#FFFFFF]">
             <div className="flex justify-center mb-4">
-              <GameIcon
-                src={game.icon}
+              <img
+                src={robuxLogo}
                 alt={game.title}
-                themeColor={game.themeColor}
-                size="xl"
-                className="shadow-[0_10px_25px_rgba(17,24,39,0.14)]"
+                className="h-20 w-20 sm:h-[88px] sm:w-[88px] object-contain drop-shadow-[0_12px_22px_rgba(37,99,235,0.28)] select-none"
               />
             </div>
 
             {selection ? (
               <>
                 <h1
-                  className="text-xl sm:text-2xl font-bold tracking-tight text-[#111827]"
+                  className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827]"
                   style={{ textWrap: 'balance' }}
                 >
                   {isComplete
@@ -125,44 +124,52 @@ export function RobloxNextPage({ game }: GamePageProps) {
                     : t.robloxNext.subtitlePreparing}
                 </p>
 
-                {/* Selection Summary */}
-                <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] p-3 text-center">
-                  <div className="min-w-0">
-                    <span className="flex items-center justify-center gap-1 text-[11px] text-[#6B7280] mb-1">
-                      <User className="h-3.5 w-3.5 text-[#FF7A00] shrink-0" />
-                      <span>{t.robloxNext.summaryUser}</span>
-                    </span>
-                    <span
-                      className="block text-xs font-bold text-[#111827] truncate bidi-isolate"
-                      title={selection.username}
-                    >
-                      {selection.username}
-                    </span>
+                {/* Highlighted Amount Summary */}
+                <div className="mt-5 py-5 px-4 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col items-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#E5E7EB] shadow-[0_4px_12px_rgba(17,24,39,0.06)] mb-2.5">
+                    <img
+                      src={robuxCoin}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-8 w-8 object-contain select-none"
+                    />
                   </div>
+                  <span
+                    className="text-4xl font-extrabold tracking-tight text-[#111827] tabular-nums leading-none bidi-isolate"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    {selection.packageAmount}
+                  </span>
+                  <span className="mt-1.5 text-xs font-semibold text-[#6B7280] bidi-isolate">
+                    Robux
+                  </span>
 
-                  <div className="border-x border-[#E5E7EB] px-1 min-w-0">
-                    <span className="flex items-center justify-center gap-1 text-[11px] text-[#6B7280] mb-1">
-                      <PlatformGlyph id={selection.platformId} />
-                      <span>{t.robloxNext.summaryPlatform}</span>
-                    </span>
-                    <span
-                      className="block text-xs font-bold text-[#111827] truncate bidi-isolate"
-                      style={{ fontFamily: 'var(--font-display)' }}
-                    >
-                      {selection.platformLabel}
-                    </span>
-                  </div>
+                  <div className="mt-4 pt-3.5 border-t border-[#E5E7EB] w-full grid grid-cols-2 gap-3 text-center">
+                    <div className="min-w-0">
+                      <span className="flex items-center justify-center gap-1 text-[11px] text-[#6B7280] mb-0.5">
+                        <User className="h-3.5 w-3.5 text-[#FF7A00] shrink-0" />
+                        <span>{t.robloxNext.summaryUser}</span>
+                      </span>
+                      <span
+                        className="block text-xs font-bold text-[#111827] truncate bidi-isolate"
+                        title={selection.username}
+                      >
+                        {selection.username}
+                      </span>
+                    </div>
 
-                  <div className="min-w-0">
-                    <span className="block text-[11px] text-[#6B7280] mb-1">
-                      {t.robloxNext.summaryPackage}
-                    </span>
-                    <span
-                      className="block text-xs font-extrabold text-[#E11D48] tabular-nums truncate bidi-isolate"
-                      style={{ fontFamily: 'var(--font-display)' }}
-                    >
-                      {selection.packageAmount} Robux
-                    </span>
+                    <div className="min-w-0 border-s border-[#E5E7EB] ps-3">
+                      <span className="flex items-center justify-center gap-1 text-[11px] text-[#6B7280] mb-0.5">
+                        <PlatformGlyph id={selection.platformId} />
+                        <span>{t.robloxNext.summaryPlatform}</span>
+                      </span>
+                      <span
+                        className="block text-xs font-bold text-[#111827] truncate bidi-isolate"
+                        style={{ fontFamily: 'var(--font-display)' }}
+                      >
+                        {selection.platformLabel}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </>
@@ -265,9 +272,11 @@ export function RobloxNextPage({ game }: GamePageProps) {
                       <div className="min-w-0 flex-1 text-start">
                         <p
                           className={`text-sm font-semibold transition-colors ${
-                            stepDone || stepActive
-                              ? 'text-[#111827]'
-                              : 'text-[#6B7280]'
+                            stepDone
+                              ? 'text-[#059669]'
+                              : stepActive
+                                ? 'text-[#FF7A00]'
+                                : 'text-[#6B7280]'
                           }`}
                         >
                           {copy.title}
@@ -304,10 +313,10 @@ export function RobloxNextPage({ game }: GamePageProps) {
                     href={game.destinationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[52px] flex items-center justify-center gap-2 rounded-2xl bg-[#FF7A00] hover:bg-[#FF6B00] active:scale-[0.99] text-white text-base font-bold transition-all duration-150 shadow-[0_10px_24px_rgba(255,122,0,0.3)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
+                    className="group w-full min-h-[54px] flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-[#FF8A1A] to-[#FF6A00] hover:from-[#FF7F0A] hover:to-[#F26000] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] text-white text-base font-bold transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_28px_rgba(255,115,0,0.34)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_34px_rgba(255,107,0,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
                   >
                     <span>{t.robloxNext.continueToOffer}</span>
-                    <ExternalLink className="h-4.5 w-4.5 shrink-0" />
+                    <ExternalLink className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                   </a>
                   <p className="text-center text-xs text-[#6B7280]">
                     {t.robloxNext.newTabHint}
