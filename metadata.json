@@ -1,6 +1,6 @@
 {
   "name": "Spacestan Games Hub",
-  "description": "بوابة ألعاب خفيفة وقابلة للتوسع تعرض الألعاب الرائجة وصفحات المكافآت المستقلة مثل Roblox.",
+  "description": "بوابة ألعاب خفيفة وقابلة للتوسع تعرض الألعاب الرائجة وصفحات المكافآت المستقلة مثل Roblox. ",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
