@@ -155,6 +155,23 @@ export const ja: TranslationDict = {
     title: 'ページが見つかりません',
     description: 'お探しのページは現在利用できません。',
   },
+  inAppBrowser: {
+    eyebrow: '{app} 内で表示中',
+    title: '端末のブラウザで開く',
+    subtitle: 'より快適に利用しリンクを確実に開くため、Chrome または Safari で開いてください。',
+    genericAppName: 'このアプリ',
+    openInBrowser: 'ブラウザで開く',
+    copyLink: 'リンクをコピー',
+    linkCopied: 'コピーしました',
+    copyFailed: 'コピーできませんでした。アドレスバーからコピーしてください。',
+    continueHere: 'このまま続ける',
+    closeAria: '閉じる',
+    iosStepsTitle: 'Safari で開く手順',
+    iosStep1: '画面端のメニュー（•••）または共有アイコンをタップします。',
+    iosStep2: '「ブラウザで開く」または「Safariで開く」を選びます。',
+    androidFallbackHint: '自動で開かない場合は、リンクをコピーして Chrome に貼り付けてください。',
+    otherStepsHint: '下のリンクをコピーして、普段お使いのブラウザで開いてください。',
+  },
 };
 
 export const nl: TranslationDict = {
@@ -311,6 +328,23 @@ export const nl: TranslationDict = {
   notFound: {
     title: 'Pagina niet gevonden',
     description: 'De geopende pagina is momenteel niet beschikbaar.',
+  },
+  inAppBrowser: {
+    eyebrow: 'Je bekijkt dit in {app}',
+    title: 'Open in de browser van je apparaat',
+    subtitle: 'Open deze pagina in Chrome of Safari voor een vlottere ervaring en betrouwbare links.',
+    genericAppName: 'deze app',
+    openInBrowser: 'Openen in browser',
+    copyLink: 'Link kopiëren',
+    linkCopied: 'Link gekopieerd',
+    copyFailed: 'Kopiëren mislukt. Gebruik de adresbalk.',
+    continueHere: 'Toch hier doorgaan',
+    closeAria: 'Venster sluiten',
+    iosStepsTitle: 'Zo open je in Safari',
+    iosStep1: 'Tik op het menu (•••) of het deelicoon in de hoek.',
+    iosStep2: 'Kies "Openen in browser" of "Openen in Safari".',
+    androidFallbackHint: 'Opent het niet automatisch? Kopieer de link en plak deze in Chrome.',
+    otherStepsHint: 'Kopieer de link hieronder en open deze in je eigen browser.',
   },
 };
 
@@ -469,6 +503,23 @@ export const ms: TranslationDict = {
     title: 'Halaman tidak ditemui',
     description: 'Halaman yang anda buka tidak tersedia buat masa ini.',
   },
+  inAppBrowser: {
+    eyebrow: 'Melayari dalam {app}',
+    title: 'Buka dalam pelayar peranti',
+    subtitle: 'Untuk pengalaman lebih lancar dan pautan yang stabil, buka halaman ini di Chrome atau Safari.',
+    genericAppName: 'aplikasi ini',
+    openInBrowser: 'Buka dalam Pelayar',
+    copyLink: 'Salin Pautan',
+    linkCopied: 'Pautan Disalin',
+    copyFailed: 'Gagal menyalin. Sila salin dari bar alamat.',
+    continueHere: 'Teruskan di sini juga',
+    closeAria: 'Tutup tetingkap',
+    iosStepsTitle: 'Cara buka di Safari',
+    iosStep1: 'Ketik butang menu (•••) atau ikon kongsi di penjuru.',
+    iosStep2: 'Pilih "Buka dalam Pelayar" atau "Buka di Safari".',
+    androidFallbackHint: 'Jika tidak dibuka automatik, salin pautan dan tampal dalam Chrome.',
+    otherStepsHint: 'Salin pautan di bawah dan buka dalam pelayar pilihan anda.',
+  },
 };
 
 export const tl: TranslationDict = {
@@ -626,6 +677,23 @@ export const tl: TranslationDict = {
     title: 'Hindi mahanap ang pahina',
     description: 'Hindi available sa ngayon ang pahinang binuksan mo.',
   },
+  inAppBrowser: {
+    eyebrow: 'Binubuksan sa loob ng {app}',
+    title: 'Buksan sa browser ng device',
+    subtitle: 'Para sa mas maayos na karanasan at maaasahang links, buksan ang pahinang ito sa Chrome o Safari.',
+    genericAppName: 'app na ito',
+    openInBrowser: 'Buksan sa Browser',
+    copyLink: 'Kopyahin ang Link',
+    linkCopied: 'Nakopya ang Link',
+    copyFailed: 'Hindi makopya. Gamitin ang address bar.',
+    continueHere: 'Magpatuloy dito',
+    closeAria: 'Isara',
+    iosStepsTitle: 'Paano buksan sa Safari',
+    iosStep1: 'I-tap ang menu button (•••) o share icon sa sulok.',
+    iosStep2: 'Piliin ang "Open in Browser" o "Open in Safari".',
+    androidFallbackHint: 'Kung hindi awtomatikong bumukas, kopyahin ang link at i-paste sa Chrome.',
+    otherStepsHint: 'Kopyahin ang link sa ibaba at buksan sa paborito mong browser.',
+  },
 };
 
 export const zh: TranslationDict = {
@@ -772,5 +840,22 @@ export const zh: TranslationDict = {
   notFound: {
     title: '页面未找到',
     description: '您访问的页面当前不可用。',
+  },
+  inAppBrowser: {
+    eyebrow: '正在 {app} 内浏览',
+    title: '请在设备浏览器中打开',
+    subtitle: '为获得更流畅的体验并确保链接正常打开，建议在 Chrome 或 Safari 中访问此页面。',
+    genericAppName: '此应用',
+    openInBrowser: '在浏览器中打开',
+    copyLink: '复制链接',
+    linkCopied: '链接已复制',
+    copyFailed: '复制失败，请从地址栏手动复制。',
+    continueHere: '仍在此处继续',
+    closeAria: '关闭弹窗',
+    iosStepsTitle: '如何在 Safari 中打开',
+    iosStep1: '点击屏幕角落的菜单（•••）或分享图标。',
+    iosStep2: '选择“在浏览器中打开”或“在 Safari 中打开”。',
+    androidFallbackHint: '如未自动跳转，请复制链接并粘贴到 Chrome 打开。',
+    otherStepsHint: '请复制下方链接，并在您的常用浏览器中打开。',
   },
 };

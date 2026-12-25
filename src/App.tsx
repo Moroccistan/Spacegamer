@@ -5,6 +5,7 @@
 
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
+import { InAppBrowserDialog } from './components/InAppBrowserDialog';
 import { LanguageProvider } from './i18n';
 import { HomePage } from './pages/HomePage';
 import { GameRouteResolver } from './pages/GameRouteResolver';
@@ -15,6 +16,7 @@ export default function App() {
     <LanguageProvider>
       <BrowserRouter>
         <GoogleAnalytics />
+        <InAppBrowserDialog />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/:slug" element={<GameRouteResolver step="main" />} />

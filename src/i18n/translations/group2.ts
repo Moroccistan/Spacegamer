@@ -155,6 +155,23 @@ export const ar: TranslationDict = {
     title: 'الصفحة غير موجودة',
     description: 'الصفحة التي حاولت الوصول إليها غير متوفرة حاليًا.',
   },
+  inAppBrowser: {
+    eyebrow: 'أنت تتصفح داخل {app}',
+    title: 'افتح الموقع في متصفح الجهاز',
+    subtitle: 'للحصول على تجربة أسرع وضمان عمل جميع الروابط بشكل سليم، يُنصح بفتح الصفحة في Chrome أو Safari.',
+    genericAppName: 'هذا التطبيق',
+    openInBrowser: 'فتح في المتصفح',
+    copyLink: 'نسخ الرابط',
+    linkCopied: 'تم نسخ الرابط',
+    copyFailed: 'تعذّر النسخ. انسخ الرابط من الأعلى.',
+    continueHere: 'المتابعة هنا على أي حال',
+    closeAria: 'إغلاق النافذة',
+    iosStepsTitle: 'طريقة الفتح في Safari',
+    iosStep1: 'اضغط على زر القائمة (•••) أو أيقونة المشاركة في الزاوية.',
+    iosStep2: 'اختر «الفتح في المتصفح» أو «الفتح في Safari».',
+    androidFallbackHint: 'إذا لم يفتح تلقائيًا، انسخ الرابط والصقه في متصفح Chrome.',
+    otherStepsHint: 'انسخ الرابط بالأسفل وافتحه في متصفح جهازك المفضل.',
+  },
 };
 
 export const id: TranslationDict = {
@@ -311,6 +328,23 @@ export const id: TranslationDict = {
   notFound: {
     title: 'Halaman tidak ditemukan',
     description: 'Halaman yang Anda buka tidak tersedia saat ini.',
+  },
+  inAppBrowser: {
+    eyebrow: 'Membuka dari dalam {app}',
+    title: 'Buka di browser perangkat',
+    subtitle: 'Agar lebih lancar dan semua tautan berjalan baik, buka halaman ini di Chrome atau Safari.',
+    genericAppName: 'aplikasi ini',
+    openInBrowser: 'Buka di Browser',
+    copyLink: 'Salin Tautan',
+    linkCopied: 'Tautan Disalin',
+    copyFailed: 'Gagal menyalin. Salin dari bilah alamat.',
+    continueHere: 'Tetap lanjut di sini',
+    closeAria: 'Tutup jendela',
+    iosStepsTitle: 'Cara membuka di Safari',
+    iosStep1: 'Ketuk tombol menu (•••) atau ikon bagikan di sudut layar.',
+    iosStep2: 'Pilih "Buka di Browser" atau "Buka di Safari".',
+    androidFallbackHint: 'Jika tidak terbuka otomatis, salin tautan lalu tempel di Chrome.',
+    otherStepsHint: 'Salin tautan di bawah dan buka di browser favorit Anda.',
   },
 };
 
@@ -469,6 +503,23 @@ export const ru: TranslationDict = {
     title: 'Страница не найдена',
     description: 'Запрошенная страница сейчас недоступна.',
   },
+  inAppBrowser: {
+    eyebrow: 'Вы открыли сайт через {app}',
+    title: 'Откройте в браузере устройства',
+    subtitle: 'Для стабильной работы и корректного открытия ссылок перейдите в Chrome или Safari.',
+    genericAppName: 'это приложение',
+    openInBrowser: 'Открыть в браузере',
+    copyLink: 'Копировать ссылку',
+    linkCopied: 'Ссылка скопирована',
+    copyFailed: 'Не удалось скопировать. Скопируйте из адресной строки.',
+    continueHere: 'Продолжить здесь',
+    closeAria: 'Закрыть окно',
+    iosStepsTitle: 'Как открыть в Safari',
+    iosStep1: 'Нажмите на меню (•••) или кнопку «Поделиться» в углу экрана.',
+    iosStep2: 'Выберите «Открыть в браузере» или «Открыть в Safari».',
+    androidFallbackHint: 'Если браузер не открылся сам, скопируйте ссылку и вставьте её в Chrome.',
+    otherStepsHint: 'Скопируйте ссылку ниже и откройте её в обычном браузере.',
+  },
 };
 
 export const it: TranslationDict = {
@@ -626,6 +677,23 @@ export const it: TranslationDict = {
     title: 'Pagina non trovata',
     description: 'La pagina richiesta non è disponibile al momento.',
   },
+  inAppBrowser: {
+    eyebrow: 'Stai navigando dentro {app}',
+    title: 'Apri nel browser del dispositivo',
+    subtitle: 'Per un’esperienza più fluida e link affidabili, apri questa pagina in Chrome o Safari.',
+    genericAppName: 'questa app',
+    openInBrowser: 'Apri nel browser',
+    copyLink: 'Copia link',
+    linkCopied: 'Link copiato',
+    copyFailed: 'Impossibile copiare. Usa la barra degli indirizzi.',
+    continueHere: 'Continua comunque qui',
+    closeAria: 'Chiudi finestra',
+    iosStepsTitle: 'Come aprire in Safari',
+    iosStep1: 'Tocca il menu (•••) o l’icona di condivisione nell’angolo.',
+    iosStep2: 'Scegli "Apri nel browser" o "Apri in Safari".',
+    androidFallbackHint: 'Se non si apre automaticamente, copia il link e incollalo in Chrome.',
+    otherStepsHint: 'Copia il link qui sotto e aprilo nel tuo browser preferito.',
+  },
 };
 
 export const tr: TranslationDict = {
@@ -782,5 +850,22 @@ export const tr: TranslationDict = {
   notFound: {
     title: 'Sayfa bulunamadı',
     description: 'Açmaya çalıştığınız sayfa şu anda kullanılamıyor.',
+  },
+  inAppBrowser: {
+    eyebrow: '{app} içinde görüntülüyorsunuz',
+    title: 'Cihaz tarayıcısında açın',
+    subtitle: 'Daha akıcı bir deneyim ve sorunsuz bağlantılar için bu sayfayı Chrome veya Safari’de açın.',
+    genericAppName: 'bu uygulama',
+    openInBrowser: 'Tarayıcıda Aç',
+    copyLink: 'Bağlantıyı Kopyala',
+    linkCopied: 'Bağlantı Kopyalandı',
+    copyFailed: 'Kopyalanamadı. Adres çubuğundan kopyalayın.',
+    continueHere: 'Yine de burada devam et',
+    closeAria: 'Pencereyi kapat',
+    iosStepsTitle: 'Safari’de nasıl açılır',
+    iosStep1: 'Köşedeki menü (•••) veya paylaş simgesine dokunun.',
+    iosStep2: '"Tarayıcıda Aç" veya "Safari’de Aç" seçeneğini seçin.',
+    androidFallbackHint: 'Otomatik açılmazsa bağlantıyı kopyalayıp Chrome’a yapıştırın.',
+    otherStepsHint: 'Aşağıdaki bağlantıyı kopyalayıp tercih ettiğiniz tarayıcıda açın.',
   },
 };

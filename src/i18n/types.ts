@@ -132,4 +132,21 @@ export interface TranslationDict {
     title: string;
     description: string;
   };
+  inAppBrowser: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    genericAppName: string;
+    openInBrowser: string;
+    copyLink: string;
+    linkCopied: string;
+    copyFailed: string;
+    continueHere: string;
+    closeAria: string;
+    iosStepsTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    androidFallbackHint: string;
+    otherStepsHint: string;
+  };
 }

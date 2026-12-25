@@ -71,9 +71,46 @@
   animation: progress-shimmer 1.35s ease-in-out infinite;
 }
 
+@keyframes dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dialog-backdrop-in {
+  animation: dialog-backdrop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dialog-sheet-in {
+  animation: dialog-sheet-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress-sheen {
     animation: none;
     display: none;
+  }
+
+  .dialog-backdrop-in,
+  .dialog-sheet-in {
+    animation: none;
   }
 }

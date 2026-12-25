@@ -155,6 +155,23 @@ export const pl: TranslationDict = {
     title: 'Nie znaleziono strony',
     description: 'Strona, którą próbujesz otworzyć, jest obecnie niedostępna.',
   },
+  inAppBrowser: {
+    eyebrow: 'Przeglądasz w aplikacji {app}',
+    title: 'Otwórz w przeglądarce urządzenia',
+    subtitle: 'Aby strona i linki działały bez przeszkód, otwórz ją w Chrome lub Safari.',
+    genericAppName: 'tej aplikacji',
+    openInBrowser: 'Otwórz w przeglądarce',
+    copyLink: 'Kopiuj link',
+    linkCopied: 'Skopiowano link',
+    copyFailed: 'Nie udało się skopiować. Użyj paska adresu.',
+    continueHere: 'Kontynuuj tutaj mimo to',
+    closeAria: 'Zamknij okno',
+    iosStepsTitle: 'Jak otworzyć w Safari',
+    iosStep1: 'Stuknij menu (•••) lub ikonę udostępniania w rogu.',
+    iosStep2: 'Wybierz „Otwórz w przeglądarce” lub „Otwórz w Safari”.',
+    androidFallbackHint: 'Jeśli nie otworzy się automatycznie, skopiuj link do Chrome.',
+    otherStepsHint: 'Skopiuj poniższy link i otwórz go w swojej przeglądarce.',
+  },
 };
 
 export const vi: TranslationDict = {
@@ -311,6 +328,23 @@ export const vi: TranslationDict = {
   notFound: {
     title: 'Không tìm thấy trang',
     description: 'Trang bạn mở hiện không khả dụng.',
+  },
+  inAppBrowser: {
+    eyebrow: 'Đang mở trong {app}',
+    title: 'Mở bằng trình duyệt thiết bị',
+    subtitle: 'Để trải nghiệm mượt hơn và liên kết ổn định, hãy mở trang này bằng Chrome hoặc Safari.',
+    genericAppName: 'ứng dụng này',
+    openInBrowser: 'Mở bằng trình duyệt',
+    copyLink: 'Sao chép liên kết',
+    linkCopied: 'Đã sao chép',
+    copyFailed: 'Không thể sao chép. Hãy chọn từ thanh địa chỉ.',
+    continueHere: 'Vẫn tiếp tục tại đây',
+    closeAria: 'Đóng hộp thoại',
+    iosStepsTitle: 'Cách mở bằng Safari',
+    iosStep1: 'Nhấn nút menu (•••) hoặc biểu tượng chia sẻ ở góc màn hình.',
+    iosStep2: 'Chọn "Mở bằng trình duyệt" hoặc "Mở bằng Safari".',
+    androidFallbackHint: 'Nếu không tự mở, hãy sao chép liên kết và dán vào Chrome.',
+    otherStepsHint: 'Sao chép liên kết bên dưới và mở bằng trình duyệt của bạn.',
   },
 };
 
@@ -469,6 +503,23 @@ export const th: TranslationDict = {
     title: 'ไม่พบหน้านี้',
     description: 'หน้าที่คุณเปิดไม่พร้อมใช้งานในขณะนี้',
   },
+  inAppBrowser: {
+    eyebrow: 'กำลังเปิดใน {app}',
+    title: 'เปิดในเบราว์เซอร์ของอุปกรณ์',
+    subtitle: 'เพื่อการใช้งานที่ลื่นไหลและลิงก์ทำงานได้สมบูรณ์ กรุณาเปิดหน้านี้ใน Chrome หรือ Safari',
+    genericAppName: 'แอปนี้',
+    openInBrowser: 'เปิดในเบราว์เซอร์',
+    copyLink: 'คัดลอกลิงก์',
+    linkCopied: 'คัดลอกลิงก์แล้ว',
+    copyFailed: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกจากแถบที่อยู่',
+    continueHere: 'ดำเนินการต่อที่นี่',
+    closeAria: 'ปิดหน้าต่าง',
+    iosStepsTitle: 'วิธีเปิดใน Safari',
+    iosStep1: 'แตะปุ่มเมนู (•••) หรือไอคอนแชร์ที่มุมหน้าจอ',
+    iosStep2: 'เลือก "เปิดในเบราว์เซอร์" หรือ "เปิดใน Safari"',
+    androidFallbackHint: 'หากไม่เปิดอัตโนมัติ ให้คัดลอกลิงก์แล้วนำไปวางใน Chrome',
+    otherStepsHint: 'คัดลอกลิงก์ด้านล่างแล้วเปิดในเบราว์เซอร์ที่คุณใช้งานประจำ',
+  },
 };
 
 export const hi: TranslationDict = {
@@ -626,6 +677,23 @@ export const hi: TranslationDict = {
     title: 'पेज नहीं मिला',
     description: 'आपने जो पेज खोला है वह अभी उपलब्ध नहीं है।',
   },
+  inAppBrowser: {
+    eyebrow: 'आप {app} के अंदर ब्राउज़ कर रहे हैं',
+    title: 'अपने डिवाइस के ब्राउज़र में खोलें',
+    subtitle: 'बेहतर अनुभव और सभी लिंक सही से काम करने के लिए इस पेज को Chrome या Safari में खोलें।',
+    genericAppName: 'इस ऐप',
+    openInBrowser: 'ब्राउज़र में खोलें',
+    copyLink: 'लिंक कॉपी करें',
+    linkCopied: 'लिंक कॉपी हो गया',
+    copyFailed: 'कॉपी नहीं हो सका। एड्रेस बार से कॉपी करें।',
+    continueHere: 'यहीं जारी रखें',
+    closeAria: 'विंडो बंद करें',
+    iosStepsTitle: 'Safari में कैसे खोलें',
+    iosStep1: 'कोने में मेनू बटन (•••) या शेयर आइकन पर टैप करें।',
+    iosStep2: '"ब्राउज़र में खोलें" या "Safari में खोलें" चुनें।',
+    androidFallbackHint: 'अगर अपने आप न खुले, तो लिंक कॉपी करके Chrome में पेस्ट करें।',
+    otherStepsHint: 'नीचे दिया लिंक कॉपी करें और अपने पसंदीदा ब्राउज़र में खोलें।',
+  },
 };
 
 export const ko: TranslationDict = {
@@ -782,5 +850,22 @@ export const ko: TranslationDict = {
   notFound: {
     title: '페이지를 찾을 수 없습니다',
     description: '요청하신 페이지는 현재 이용할 수 없습니다.',
+  },
+  inAppBrowser: {
+    eyebrow: '{app}에서 열람 중입니다',
+    title: '기기 브라우저에서 열기',
+    subtitle: '더 원활한 이용과 안정적인 링크 연결을 위해 Chrome 또는 Safari에서 열어주세요.',
+    genericAppName: '이 앱',
+    openInBrowser: '브라우저에서 열기',
+    copyLink: '링크 복사',
+    linkCopied: '링크가 복사되었습니다',
+    copyFailed: '복사하지 못했습니다. 주소창에서 복사해주세요.',
+    continueHere: '그냥 여기서 계속하기',
+    closeAria: '창 닫기',
+    iosStepsTitle: 'Safari에서 여는 방법',
+    iosStep1: '모서리의 메뉴(•••) 또는 공유 아이콘을 누르세요.',
+    iosStep2: '“브라우저에서 열기” 또는 “Safari에서 열기”를 선택하세요.',
+    androidFallbackHint: '자동으로 열리지 않으면 링크를 복사해 Chrome에 붙여넣으세요.',
+    otherStepsHint: '아래 링크를 복사하여 기본 브라우저에서 열어주세요.',
   },
 };

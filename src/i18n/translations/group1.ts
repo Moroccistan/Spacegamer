@@ -155,6 +155,23 @@ export const en: TranslationDict = {
     title: 'Page not found',
     description: 'The page you tried to open is unavailable right now.',
   },
+  inAppBrowser: {
+    eyebrow: 'Browsing inside {app}',
+    title: 'Open in your device browser',
+    subtitle: 'For a smoother experience and reliable links, open this page in Chrome or Safari.',
+    genericAppName: 'this app',
+    openInBrowser: 'Open in Browser',
+    copyLink: 'Copy Link',
+    linkCopied: 'Link Copied',
+    copyFailed: 'Could not copy. Select the address bar.',
+    continueHere: 'Continue here anyway',
+    closeAria: 'Close dialog',
+    iosStepsTitle: 'How to open in Safari',
+    iosStep1: 'Tap the menu button (•••) or Share icon in the corner.',
+    iosStep2: 'Choose "Open in Browser" or "Open in Safari".',
+    androidFallbackHint: 'If it does not open automatically, copy the link and paste it in Chrome.',
+    otherStepsHint: 'Copy the link below and open it in your favorite browser.',
+  },
 };
 
 export const es: TranslationDict = {
@@ -311,6 +328,23 @@ export const es: TranslationDict = {
   notFound: {
     title: 'Página no encontrada',
     description: 'La página que intentaste abrir no está disponible en este momento.',
+  },
+  inAppBrowser: {
+    eyebrow: 'Navegando dentro de {app}',
+    title: 'Abrir en el navegador del dispositivo',
+    subtitle: 'Para una experiencia más fluida y enlaces estables, abre esta página en Chrome o Safari.',
+    genericAppName: 'esta aplicación',
+    openInBrowser: 'Abrir en el navegador',
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace copiado',
+    copyFailed: 'No se pudo copiar. Usa la barra de direcciones.',
+    continueHere: 'Continuar aquí de todos modos',
+    closeAria: 'Cerrar ventana',
+    iosStepsTitle: 'Cómo abrir en Safari',
+    iosStep1: 'Toca el botón de menú (•••) o el ícono de compartir en la esquina.',
+    iosStep2: 'Elige "Abrir en el navegador" o "Abrir en Safari".',
+    androidFallbackHint: 'Si no se abre automáticamente, copia el enlace y pégalo en Chrome.',
+    otherStepsHint: 'Copia el enlace de abajo y ábrelo en tu navegador habitual.',
   },
 };
 
@@ -469,6 +503,23 @@ export const pt: TranslationDict = {
     title: 'Página não encontrada',
     description: 'A página acessada não está disponível no momento.',
   },
+  inAppBrowser: {
+    eyebrow: 'Navegando no {app}',
+    title: 'Abrir no navegador do dispositivo',
+    subtitle: 'Para uma experiência mais rápida e links confiáveis, abra esta página no Chrome ou Safari.',
+    genericAppName: 'este aplicativo',
+    openInBrowser: 'Abrir no navegador',
+    copyLink: 'Copiar link',
+    linkCopied: 'Link copiado',
+    copyFailed: 'Não foi possível copiar. Use a barra de endereço.',
+    continueHere: 'Continuar aqui mesmo',
+    closeAria: 'Fechar janela',
+    iosStepsTitle: 'Como abrir no Safari',
+    iosStep1: 'Toque no menu (•••) ou no ícone de compartilhar no canto.',
+    iosStep2: 'Escolha "Abrir no navegador" ou "Abrir no Safari".',
+    androidFallbackHint: 'Se não abrir automaticamente, copie o link e cole no Chrome.',
+    otherStepsHint: 'Copie o link abaixo e abra no seu navegador preferido.',
+  },
 };
 
 export const fr: TranslationDict = {
@@ -626,6 +677,23 @@ export const fr: TranslationDict = {
     title: 'Page introuvable',
     description: 'La page demandée est indisponible pour le moment.',
   },
+  inAppBrowser: {
+    eyebrow: 'Navigation depuis {app}',
+    title: 'Ouvrir dans le navigateur de l’appareil',
+    subtitle: 'Pour une expérience plus fluide et des liens fiables, ouvrez cette page dans Chrome ou Safari.',
+    genericAppName: 'cette application',
+    openInBrowser: 'Ouvrir dans le navigateur',
+    copyLink: 'Copier le lien',
+    linkCopied: 'Lien copié',
+    copyFailed: 'Copie impossible. Utilisez la barre d’adresse.',
+    continueHere: 'Continuer ici quand même',
+    closeAria: 'Fermer la fenêtre',
+    iosStepsTitle: 'Comment ouvrir dans Safari',
+    iosStep1: 'Appuyez sur le menu (•••) ou l’icône de partage dans le coin.',
+    iosStep2: 'Choisissez « Ouvrir dans le navigateur » ou « Ouvrir dans Safari ».',
+    androidFallbackHint: 'Si la page ne s’ouvre pas automatiquement, copiez le lien dans Chrome.',
+    otherStepsHint: 'Copiez le lien ci-dessous et ouvrez-le dans votre navigateur.',
+  },
 };
 
 export const de: TranslationDict = {
@@ -782,5 +850,22 @@ export const de: TranslationDict = {
   notFound: {
     title: 'Seite nicht gefunden',
     description: 'Die aufgerufene Seite ist derzeit nicht verfügbar.',
+  },
+  inAppBrowser: {
+    eyebrow: 'Du surfst in {app}',
+    title: 'Im Gerätebrowser öffnen',
+    subtitle: 'Für eine reibungslosere Nutzung und zuverlässige Links öffne diese Seite in Chrome oder Safari.',
+    genericAppName: 'dieser App',
+    openInBrowser: 'Im Browser öffnen',
+    copyLink: 'Link kopieren',
+    linkCopied: 'Link kopiert',
+    copyFailed: 'Kopieren fehlgeschlagen. Nutze die Adressleiste.',
+    continueHere: 'Trotzdem hier fortfahren',
+    closeAria: 'Fenster schließen',
+    iosStepsTitle: 'So öffnest du in Safari',
+    iosStep1: 'Tippe oben oder unten auf das Menü (•••) oder Teilen-Symbol.',
+    iosStep2: 'Wähle „Im Browser öffnen“ oder „In Safari öffnen“.',
+    androidFallbackHint: 'Falls es sich nicht automatisch öffnet, kopiere den Link in Chrome.',
+    otherStepsHint: 'Kopiere den Link unten und öffne ihn in deinem Browser.',
   },
 };
